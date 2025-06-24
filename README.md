@@ -1,50 +1,47 @@
-# Welcome to your Expo app 👋
+## **Project Name:** NoteNino
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+### What is NoteNino
 
-## Get started
+A speech-text transcrption appilication
 
-1. Install dependencies
+### Requirements
 
-   ```bash
-   npm install
-   ```
+<ul>
+    <li><input type="checkbox"> <a href="https://expo.dev">Expo CLI</a></li>
+    <li><input type="checkbox"> <a href="https://supabase.com/docs/guides/local-development/cli/getting-started?queryGroups=platform&platform=macos&queryGroups=access-method&access-method=analytics">Supabase CLI</a></li>
+    <li><input type="checkbox"> <a href="https://www.docker.com">Docker</a></li>
+    <li><input type="checkbox"> <a href="https://developer.apple.com/xcode/">Xcode</a></li>
+    <li><input type="checkbox"> <a href="https://developer.android.com/studio">Android Studio</a></li>
+    <li><input type="checkbox"> <a href="https://expo.dev/go">Expo Go</a></li>
+</ul>
 
-2. Start the app
+### Setup
 
-   ```bash
-   npx expo start
-   ```
+<ol>
+<li>set download SDKs from Xcode and Android Studio</li>
+<li>download and set up respective emulator/simulator devices</li>
+<li>while having the emulator/simulator devices running, run the commands below</li>
+</ol>
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+### Environment Variables
+Create a `.env` file in the root. Required keys:
+```env
+OPENAI_API_KEY=your_api_key_here
+SUPABASE_URL=your_url_here
+SUPABASE_ANON_KEY=your_key_here
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Running the Application
+```bash
+# install dependencies
+yarn install
 
-## Learn more
+# make sure the dependencies play well with each other
+yarn audit
 
-To learn more about developing your project with Expo, look at the following resources:
+# generate native (ios/android) code
+npx expo prebuild
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+# start the project
+npx expo start -c   # press s for Expo Go
+```
