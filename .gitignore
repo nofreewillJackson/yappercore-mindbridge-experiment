@@ -37,3 +37,11 @@ yarn-error.*
 *.tsbuildinfo
 
 app-example
+*.sh
+*.log
+*.txt
+ios
+android
+.env
+.vscode
+.logs
