@@ -36,6 +36,8 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
+
+# misc
 app-example
 *.sh
 *.log
