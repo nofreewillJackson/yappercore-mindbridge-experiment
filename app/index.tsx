@@ -1,4 +1,6 @@
+import { useEffect } from "react";
 import { Text, View } from "react-native";
+import { useRouter } from "expo-router";
 
 /**
  * The `index.tsx` file is the main entry point for a React Native (Expo) app using Expo Router.
@@ -10,6 +12,18 @@ import { Text, View } from "react-native";
  */
 
 export default function Index() {
+  const router = useRouter();
+
+  useEffect(() => {
+    console.log("[INDEX] Redirecting to Welcome screen");
+    // Add a small delay to ensure the Root Layout has finished mounting
+    const timer = setTimeout(() => {
+      router.replace("/screens/welcome");
+    }, 100);
+
+    return () => clearTimeout(timer);
+  }, [router]);
+
   return (
     <View
       style={{
@@ -18,7 +32,7 @@ export default function Index() {
         alignItems: "center",
       }}
     >
-      <Text>Edit app/index.tsx to edit this screen.</Text>
+      <Text>INDEX.TSX</Text>
     </View>
   );
 }
