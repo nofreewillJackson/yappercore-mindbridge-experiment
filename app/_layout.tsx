@@ -1,4 +1,4 @@
-import { Stack } from "expo-router";
+import { Stack } from 'expo-router';
 
 /**
  * The `_layout.tsx` file defines the navigation layout and structure for all routes
@@ -16,16 +16,16 @@ import { Stack } from "expo-router";
 // this comment is for @JoshuaEgwa, @A-J21, @AzureVauban, and @EathenW
 
 export default function RootLayout() {
-  console.log("[_LAYOUT] Rendering Layout Screen");
+  console.log('[_LAYOUT] Rendering Layout Screen');
   return (
     <Stack>
       {/* Define the default screen for the app */}
       <Stack.Screen
         name="index"
         options={{
-          title: "Index",
+          title: 'Index',
           headerShown: false,
-          animation: "none",
+          animation: 'none',
           gestureEnabled: true,
           statusBarHidden: false,
           //presentation: "none",
@@ -36,34 +36,34 @@ export default function RootLayout() {
       <Stack.Screen
         name="screens/welcome"
         options={{
-          title: "Welcome",
+          title: 'Welcome',
           headerShown: false,
-          animation: "slide_from_bottom",
+          animation: 'slide_from_bottom',
           gestureEnabled: true,
           statusBarHidden: false,
-          presentation: "modal",
+          presentation: 'modal',
         }}
       />
       <Stack.Screen
         name="screens/login"
         options={{
-          title: "Sign-In",
+          title: 'Sign-In',
           headerShown: false,
-          animation: "slide_from_bottom",
+          animation: 'slide_from_bottom',
           gestureEnabled: true,
           statusBarHidden: false,
-          presentation: "modal",
+          presentation: 'modal',
         }}
       />
       <Stack.Screen
         name="screens/register"
         options={{
-          title: "Sign-Up",
+          title: 'Sign-Up',
           headerShown: false,
-          animation: "slide_from_bottom",
+          animation: 'slide_from_bottom',
           gestureEnabled: true,
           statusBarHidden: false,
-          presentation: "modal",
+          presentation: 'modal',
         }}
       />
 
@@ -71,45 +71,45 @@ export default function RootLayout() {
       <Stack.Screen
         name="screens/home"
         options={{
-          title: "Home",
+          title: 'Home',
           headerShown: false,
-          animation: "slide_from_bottom",
+          animation: 'slide_from_bottom',
           gestureEnabled: true,
           statusBarHidden: false,
-          presentation: "modal",
+          presentation: 'modal',
         }}
       />
       <Stack.Screen
         name="screens/documents"
         options={{
-          title: "Documents",
+          title: 'Documents',
           headerShown: false,
-          animation: "slide_from_bottom",
+          animation: 'slide_from_bottom',
           gestureEnabled: true,
           statusBarHidden: false,
-          presentation: "modal",
+          presentation: 'modal',
         }}
       />
       <Stack.Screen
         name="screens/transcription"
         options={{
-          title: "Transcription",
+          title: 'Transcription',
           headerShown: false,
-          animation: "slide_from_bottom",
+          animation: 'slide_from_bottom',
           gestureEnabled: true,
           statusBarHidden: false,
-          presentation: "modal",
+          presentation: 'modal',
         }}
       />
       <Stack.Screen
         name="screens/settings"
         options={{
-          title: "Settings",
+          title: 'Settings',
           headerShown: false,
-          animation: "slide_from_bottom",
+          animation: 'slide_from_bottom',
           gestureEnabled: true,
           statusBarHidden: false,
-          presentation: "modal",
+          presentation: 'modal',
         }}
       />
     </Stack>

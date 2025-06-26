@@ -1,0 +1,11 @@
+# This file specifies files and directories that should be ignored by Prettier
+.expo/
+.expo-shared/
+dist/
+build/
+*.log
+.DS_Store
+coverage/
+android/
+ios/
+*.md
