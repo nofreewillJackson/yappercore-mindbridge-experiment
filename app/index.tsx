@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 /**
  * The `index.tsx` file is the main entry point for a React Native (Expo) app using Expo Router.
@@ -25,14 +26,16 @@ export default function Index() {
   }, [router]);
 
   return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-      }}
-    >
-      <Text>INDEX.TSX</Text>
-    </View>
+    <SafeAreaView style={{ flex: 1 }}>
+      <View
+        style={{
+          flex: 1,
+          justifyContent: 'center',
+          alignItems: 'center',
+        }}
+      >
+        <Text>INDEX.TSX</Text>
+      </View>
+    </SafeAreaView>
   );
 }
