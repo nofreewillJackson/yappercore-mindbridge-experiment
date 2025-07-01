@@ -3,6 +3,7 @@ import { Text, View, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ToastProvider, useToast } from 'react-native-toast-notifications';
 import React from 'react';
+import { colors } from '@/constants/colors';
 
 /*
 So this use the toast component from react-native-toast-notifications, create a
@@ -41,11 +42,11 @@ function WelcomeContent() {
           backgroundColor: 'rgb(36,35,111)',
         }}
       >
-        <Text style={{ color: 'rgb(206,229,230)' }}>WELCOME.TSX</Text>
+        <Text style={{ color: colors.light.text }}>WELCOME.TSX</Text>
         <TouchableOpacity
           style={{
             marginTop: 20,
-            backgroundColor: 'rgb(238,239,91)',
+            backgroundColor: colors.light.vibrantAccent,
             padding: 10,
             borderRadius: 5,
             width: '50%',
