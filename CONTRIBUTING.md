@@ -1,18 +1,24 @@
-## Contributing to NoteNino
+# Contributing to NoteNino
 
-### Branch Naming
+## Branch Naming
+
 Use SCRUM-based naming:
 
 - `SCRUM-<ticket-number>-<short-description>`
 - `SCRUM-23-fix-button`
 - `SCRUM-10-add-auth-flow`
 
-### Commits
+## Commits
+
 Use imperative mood:
-Good examples:
+
+**Good examples:**
+
 - `Add login validation`
 - `Fix SafeAreaView whitespace issue`
-Bad Example:
+
+**Bad examples:**
+
 - `Added login validation`
 - `Fixing SafeAreaView whitespace issue`
 
@@ -21,25 +27,27 @@ Each commit must have a SCRUM-# attached to it:
 - `SCRUM-3 Add Workflow Lint`
 - `SCRUM-16 Fix SafeAreaView whitespace issue`
 
-Avoid repeated commit messages like Update, Fix again, etc.
+Avoid repeated commit messages like "Update", "Fix again", etc.
 
-### Pull Requests
+## Pull Requests
+
 - Base branch: `develop`
-- only branches associated with a SCRUM will be considered for a PR
+- Only branches associated with a SCRUM will be considered for a PR
 
 Make sure to run prettier formatter before each commit:
+
 ```bash
+# Check for formatting issues
+yarn format:check
 
-# check for formatting issues
-yarn format --check
-
-# fix any formatting issues
-yarn lint --fix
+# Fix any formatting issues
+yarn format
 ```
 
-### Bug Reporting
+## Bug Reporting
 
 Include:
+
 - Steps to reproduce
 - Expected vs actual behavior
 - Screenshots/logs if applicable
