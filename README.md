@@ -1,42 +1,39 @@
-## **Project Name:** NoteNino
+# NoteNino
 
-### What is NoteNino
+## What is NoteNino
 
-A speech-text transcrption appilication
+A speech-to-text transcription application
 
-### Requirements
+## Requirement
 
-<ul>
-    <li><input type="checkbox"> <a href="https://expo.dev">Expo CLI</a></li>
-    <li><input type="checkbox"> <a href="https://supabase.com/docs/guides/local-development/cli/getting-started?queryGroups=platform&platform=macos&queryGroups=access-method&access-method=analytics">Supabase CLI</a></li>
-    <li><input type="checkbox"> <a href="https://www.docker.com">Docker</a></li>
-    <li><input type="checkbox"> <a href="https://developer.apple.com/xcode/">Xcode</a></li>
-    <li><input type="checkbox"> <a href="https://developer.android.com/studio">Android Studio</a></li>
-    <li><input type="checkbox"> <a href="https://expo.dev/go">Expo Go</a></li>
-</ul>
+- [Expo CLI](https://expo.dev)
+- [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started?queryGroups=platform&platform=macos&queryGroups=access-method&access-method=analytics)
+- [Docker](https://www.docker.com)
+- [Xcode](https://developer.apple.com/xcode/)
+- [Android Studio](https://developer.android.com/studio)
+- [Expo Go](https://expo.dev/go)
 
-### Setup
+## Setup
 
-<ol>
-<li>set download SDKs from Xcode and Android Studio</li>
-<li>download and set up respective emulator/simulator devices</li>
-<li>while having the emulator/simulator devices running, run the commands below</li>
-</ol>
+1. Download SDKs from Xcode and Android Studio
+2. Download and set up respective emulator/simulator devices
+3. While having the emulator/simulator devices running, run the commands below
 
-### Environment Variables
+## Environment Variables
+
 Create a `.env` file in the root. Required keys:
+
 ```env
 OPENAI_API_KEY=your_api_key_here
 SUPABASE_URL=your_url_here
 SUPABASE_ANON_KEY=your_key_here
 ```
 
-### Running the Application
+## Running the Application
+
 ```bash
 # install dependencies
 yarn install
-
-# make sure the dependencies play well with each other
 yarn audit
 
 # generate native (ios/android) code
