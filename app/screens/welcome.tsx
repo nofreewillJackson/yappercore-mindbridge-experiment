@@ -1,8 +1,11 @@
 import { router } from 'expo-router';
 import { Text, View, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { ToastProvider, useToast } from 'react-native-toast-notifications';
+import { ToastProvider /*, useToast*/ } from 'react-native-toast-notifications';
 import React from 'react';
+import { colors } from '@/constants/colors';
+import { Ionicons } from '@expo/vector-icons';
+import AntDesign from '@expo/vector-icons/AntDesign';
 
 /*
 So this use the toast component from react-native-toast-notifications, create a
@@ -19,12 +22,14 @@ WelcomeScreen (Main Export)
 
 // Inner component that uses the toast hook
 function WelcomeContent() {
-  const toast = useToast();
+  //? const toast = useToast();
 
   const handlePress = async () => {
-    console.log('[WELCOME] Showing Toast Message');
-    toast.show('Hello World');
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    //? COMMENTED OUT TOAST FOR NOW, TOAST WILL BE REINTRODUCED LATER
+    //? console.log('[WELCOME] Showing Toast Message');
+    //? toast.show('Hello World');
+    //? await new Promise(resolve => setTimeout(resolve, 1000));
+
     //! FORCED DELAY TO SEE IF TOAST WOULD SHOW PROPERLY,
     //! WILL NEED TO BE REMOVED ON FIRST FRONTEND-UI/UX PULL REQUEST
     console.log('[WELCOME] Navigating to Login Screen');
@@ -38,14 +43,31 @@ function WelcomeContent() {
           flex: 1,
           justifyContent: 'center',
           alignItems: 'center',
-          backgroundColor: 'rgb(36,35,111)',
+          backgroundColor: colors.light.skyBlue,
         }}
       >
-        <Text style={{ color: 'rgb(206,229,230)' }}>WELCOME.TSX</Text>
+        <Ionicons
+          name="mic-sharp"
+          size={150}
+          color={colors.light.midnightText}
+          style={{ marginRight: 8 }}
+        />
+        <Text style={{ color: colors.light.text, fontSize: 32 }}>
+          Welcome to NoteNino
+        </Text>
+        <Text
+          style={{
+            color: colors.light.text,
+            fontSize: 24,
+            textAlign: 'center',
+          }}
+        >
+          Take Voice-Notes with ease!
+        </Text>
         <TouchableOpacity
           style={{
             marginTop: 20,
-            backgroundColor: 'rgb(238,239,91)',
+            backgroundColor: colors.light.vibrantAccent,
             padding: 10,
             borderRadius: 5,
             width: '50%',
@@ -54,7 +76,14 @@ function WelcomeContent() {
           }}
           onPress={handlePress}
         >
-          <Text>GO TO LOGIN</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <Text
+              style={{ color: colors.light.text, fontSize: 16, marginRight: 8 }}
+            >
+              Proceed to Login
+            </Text>
+            <AntDesign name="caretright" size={20} color="black" />
+          </View>
         </TouchableOpacity>
       </View>
     </SafeAreaView>
