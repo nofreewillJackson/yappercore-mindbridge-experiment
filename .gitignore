@@ -49,3 +49,5 @@ android
 .logs
 *.gypi
 build
+package-lock.json
+yarn.lock
