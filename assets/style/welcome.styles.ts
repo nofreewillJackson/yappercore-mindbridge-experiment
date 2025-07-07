@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet, Platform } from 'react-native';
 import { colors } from '@/constants/colors';
 
 export const styles = StyleSheet.create({
@@ -25,7 +25,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.light.vibrantAccent,
     padding: 10,
     borderRadius: 5,
-    width: '60%',
+    width: 220,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -38,10 +38,17 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     marginRight: 8,
   },
-  buttonRow: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: 16, // or use marginRight on the first button for spacing if gap is not supported
-  },
+  buttonRow: Platform.select({
+    web: {
+      flexDirection: 'row',
+      justifyContent: 'center',
+      alignItems: 'center',
+      gap: 16, 
+    },
+    default: {
+      flexDirection: 'column',
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+  }),
 });
