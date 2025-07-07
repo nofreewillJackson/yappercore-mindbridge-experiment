@@ -60,7 +60,7 @@ export const styles = StyleSheet.create({
   socialButtonRow: {
     flexDirection: 'row',
     justifyContent: 'center',
-    gap: 20, 
+    gap: 20,
   },
   socialButton: {
     backgroundColor: '#fff',
@@ -75,5 +75,4 @@ export const styles = StyleSheet.create({
     width: 24,
     height: 24,
   },
-
 });

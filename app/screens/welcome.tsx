@@ -52,7 +52,7 @@ function WelcomeContent() {
   };
 
   return (
-     <SafeAreaView style={{ flex: 1 }} edges={['left', 'right']}>
+    <SafeAreaView style={{ flex: 1 }} edges={['left', 'right']}>
       <View style={styles.container}>
         <Ionicons
           name="mic-sharp"
@@ -60,51 +60,30 @@ function WelcomeContent() {
           color={colors.light.midnightText}
           style={styles.icon}
         />
-        
-        <Text style={styles.title}>
-          Welcome to NoteNino
-        </Text>
-        <Text style={styles.subtitle}>
-          Take Voice-Notes with ease!
-        </Text>
 
+        <Text style={styles.title}>Welcome to NoteNino</Text>
+        <Text style={styles.subtitle}>Take Voice-Notes with ease!</Text>
 
         <View style={styles.buttonRow}>
-          <TouchableOpacity
-            style={styles.button}
-            onPress={handlePressLogin}
-          >
+          <TouchableOpacity style={styles.button} onPress={handlePressLogin}>
             <View style={styles.buttonContent}>
-              <Text style={styles.buttonText}>
-                 Login
-              </Text>
+              <Text style={styles.buttonText}>Login</Text>
               <AntDesign name="caretright" size={20} color="black" />
             </View>
           </TouchableOpacity>
 
-          <TouchableOpacity
-            style={styles.button}
-            onPress={handlePressRegister}
-          >
+          <TouchableOpacity style={styles.button} onPress={handlePressRegister}>
             <View style={styles.buttonContent}>
-              <Text style={styles.buttonText}>
-                Sign Up
-              </Text>
+              <Text style={styles.buttonText}>Sign Up</Text>
               <AntDesign name="caretright" size={20} color="black" />
             </View>
           </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.button}
-            onPress={handlePressHome}
-          >
+          <TouchableOpacity style={styles.button} onPress={handlePressHome}>
             <View style={styles.buttonContent}>
-              <Text style={styles.buttonText}>
-                Home
-              </Text>
+              <Text style={styles.buttonText}>Home</Text>
             </View>
           </TouchableOpacity>
         </View>
-
       </View>
     </SafeAreaView>
   );

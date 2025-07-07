@@ -1,6 +1,13 @@
 import React, { useState } from 'react';
 import { router } from 'expo-router';
-import { Text, View, TouchableOpacity, StatusBar, TextInput, Image } from 'react-native';
+import {
+  Text,
+  View,
+  TouchableOpacity,
+  StatusBar,
+  TextInput,
+  Image,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { styles } from '../../assets/style/login-reg.styles';
 
@@ -37,16 +44,15 @@ export default function LoginScreen() {
             value={password}
             onChangeText={setPassword}
           />
-          <TouchableOpacity
-            style={styles.button}
-            onPress={handleLogin}
-          >
+          <TouchableOpacity style={styles.button} onPress={handleLogin}>
             <Text style={styles.buttonText}>Login</Text>
           </TouchableOpacity>
           <View style={{ flexDirection: 'row', marginTop: 16 }}>
             <Text style={{ color: '#fff' }}> Don&apos;t have an account? </Text>
             <TouchableOpacity onPress={() => router.push('/screens/register')}>
-              <Text style={{ color: '#ffd600', fontWeight: 'bold' }}>Register</Text>
+              <Text style={{ color: '#ffd600', fontWeight: 'bold' }}>
+                Register
+              </Text>
             </TouchableOpacity>
           </View>
           <View style={styles.dividerContainer}>
@@ -57,13 +63,22 @@ export default function LoginScreen() {
 
           <View style={styles.socialButtonRow}>
             <TouchableOpacity style={styles.socialButton}>
-              <Image source={require('../../assets/images/google.png')} style={styles.socialIcon} />
+              <Image
+                source={require('../../assets/images/google.png')}
+                style={styles.socialIcon}
+              />
             </TouchableOpacity>
             <TouchableOpacity style={styles.socialButton}>
-              <Image source={require('../../assets/images/facebook.png')} style={styles.socialIcon} />
+              <Image
+                source={require('../../assets/images/facebook.png')}
+                style={styles.socialIcon}
+              />
             </TouchableOpacity>
             <TouchableOpacity style={styles.socialButton}>
-              <Image source={require('../../assets/images/apple.jpg')} style={styles.socialIcon} />
+              <Image
+                source={require('../../assets/images/apple.jpg')}
+                style={styles.socialIcon}
+              />
             </TouchableOpacity>
           </View>
         </View>

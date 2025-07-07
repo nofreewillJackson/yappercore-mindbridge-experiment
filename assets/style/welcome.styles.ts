@@ -39,9 +39,9 @@ export const styles = StyleSheet.create({
     marginRight: 8,
   },
   buttonRow: {
-  flexDirection: 'row',
-  justifyContent: 'center',
-  alignItems: 'center',
-  gap: 16, // or use marginRight on the first button for spacing if gap is not supported
-},
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 16, // or use marginRight on the first button for spacing if gap is not supported
+  },
 });
