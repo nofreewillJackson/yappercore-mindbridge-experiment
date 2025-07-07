@@ -6,6 +6,7 @@ import React from 'react';
 import { colors } from '@/constants/colors';
 import { Ionicons } from '@expo/vector-icons';
 import AntDesign from '@expo/vector-icons/AntDesign';
+import { styles } from '../style/welcome.styles';
 
 /*
 So this use the toast component from react-native-toast-notifications, create a
@@ -24,67 +25,68 @@ WelcomeScreen (Main Export)
 function WelcomeContent() {
   //? const toast = useToast();
 
-  const handlePress = async () => {
+  const handlePressLogin = async () => {
     //? COMMENTED OUT TOAST FOR NOW, TOAST WILL BE REINTRODUCED LATER
     //? console.log('[WELCOME] Showing Toast Message');
     //? toast.show('Hello World');
     //? await new Promise(resolve => setTimeout(resolve, 1000));
-
-    //! FORCED DELAY TO SEE IF TOAST WOULD SHOW PROPERLY,
-    //! WILL NEED TO BE REMOVED ON FIRST FRONTEND-UI/UX PULL REQUEST
     console.log('[WELCOME] Navigating to Login Screen');
     router.push('/screens/login');
   };
 
+  const handlePressRegister = async () => {
+    //? COMMENTED OUT TOAST FOR NOW, TOAST WILL BE REINTRODUCED LATER
+    //? console.log('[WELCOME] Showing Toast Message');
+    //? toast.show('Hello World');
+    //? await new Promise(resolve => setTimeout(resolve, 1000));
+    console.log('[WELCOME] Navigating to Register Screen');
+    router.push('/screens/register');
+  };
+
   return (
-    <SafeAreaView style={{ flex: 1 }} edges={['left', 'right']}>
-      <View
-        style={{
-          flex: 1,
-          justifyContent: 'center',
-          alignItems: 'center',
-          backgroundColor: colors.light.skyBlue,
-        }}
-      >
+     <SafeAreaView style={{ flex: 1 }} edges={['left', 'right']}>
+      <View style={styles.container}>
         <Ionicons
           name="mic-sharp"
           size={150}
           color={colors.light.midnightText}
-          style={{ marginRight: 8 }}
+          style={styles.icon}
         />
-        <Text style={{ color: colors.light.text, fontSize: 32 }}>
+        
+        <Text style={styles.title}>
           Welcome to NoteNino
         </Text>
-        <Text
-          style={{
-            color: colors.light.text,
-            fontSize: 24,
-            textAlign: 'center',
-          }}
-        >
+        <Text style={styles.subtitle}>
           Take Voice-Notes with ease!
         </Text>
-        <TouchableOpacity
-          style={{
-            marginTop: 20,
-            backgroundColor: colors.light.vibrantAccent,
-            padding: 10,
-            borderRadius: 5,
-            width: '50%',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-          onPress={handlePress}
-        >
-          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <Text
-              style={{ color: colors.light.text, fontSize: 16, marginRight: 8 }}
-            >
-              Proceed to Login
-            </Text>
-            <AntDesign name="caretright" size={20} color="black" />
-          </View>
-        </TouchableOpacity>
+
+
+        <View style={styles.buttonRow}>
+          <TouchableOpacity
+            style={styles.button}
+            onPress={handlePressLogin}
+          >
+            <View style={styles.buttonContent}>
+              <Text style={styles.buttonText}>
+                 Login
+              </Text>
+              <AntDesign name="caretright" size={20} color="black" />
+            </View>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.button}
+            onPress={handlePressRegister}
+          >
+            <View style={styles.buttonContent}>
+              <Text style={styles.buttonText}>
+                Sign Up
+              </Text>
+              <AntDesign name="caretright" size={20} color="black" />
+            </View>
+          </TouchableOpacity>
+        </View>
+
       </View>
     </SafeAreaView>
   );
