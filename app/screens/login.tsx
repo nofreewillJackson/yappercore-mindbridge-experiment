@@ -9,7 +9,7 @@ import {
   Image,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { styles } from '../../assets/style/login-reg.styles';
+import { styles } from '../../styles/login-reg.styles';
 
 export default function LoginScreen() {
   const [email, setEmail] = useState('');

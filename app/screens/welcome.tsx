@@ -6,7 +6,7 @@ import React from 'react';
 import { colors } from '@/constants/colors';
 import { Ionicons } from '@expo/vector-icons';
 import AntDesign from '@expo/vector-icons/AntDesign';
-import { styles } from '../../assets/style/welcome.styles';
+import { styles } from '../../styles/welcome.styles';
 
 /*
 So this use the toast component from react-native-toast-notifications, create a
