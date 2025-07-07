@@ -28,7 +28,6 @@ export default function RootLayout() {
           animation: 'none',
           gestureEnabled: true,
           statusBarHidden: false,
-          //presentation: "none",
         }}
       />
 
@@ -41,7 +40,6 @@ export default function RootLayout() {
           animation: 'slide_from_bottom',
           gestureEnabled: true,
           statusBarHidden: false,
-          presentation: 'modal',
         }}
       />
       <Stack.Screen
@@ -52,7 +50,6 @@ export default function RootLayout() {
           animation: 'slide_from_bottom',
           gestureEnabled: true,
           statusBarHidden: false,
-          presentation: 'modal',
         }}
       />
       <Stack.Screen
@@ -63,7 +60,7 @@ export default function RootLayout() {
           animation: 'slide_from_bottom',
           gestureEnabled: true,
           statusBarHidden: false,
-          presentation: 'modal',
+    
         }}
       />
 
@@ -76,7 +73,7 @@ export default function RootLayout() {
           animation: 'slide_from_bottom',
           gestureEnabled: true,
           statusBarHidden: false,
-          presentation: 'card',
+    
         }}
       />
       <Stack.Screen
@@ -87,7 +84,7 @@ export default function RootLayout() {
           animation: 'slide_from_bottom',
           gestureEnabled: true,
           statusBarHidden: false,
-          presentation: 'card',
+        
         }}
       />
       <Stack.Screen
@@ -98,7 +95,7 @@ export default function RootLayout() {
           animation: 'slide_from_bottom',
           gestureEnabled: true,
           statusBarHidden: false,
-          presentation: 'card',
+      
         }}
       />
       <Stack.Screen
@@ -109,7 +106,7 @@ export default function RootLayout() {
           animation: 'slide_from_bottom',
           gestureEnabled: true,
           statusBarHidden: false,
-          presentation: 'card',
+       
         }}
       />
     </Stack>
