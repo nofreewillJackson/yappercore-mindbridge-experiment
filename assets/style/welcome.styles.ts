@@ -43,7 +43,7 @@ export const styles = StyleSheet.create({
       flexDirection: 'row',
       justifyContent: 'center',
       alignItems: 'center',
-      gap: 16, 
+      gap: 16,
     },
     default: {
       flexDirection: 'column',
