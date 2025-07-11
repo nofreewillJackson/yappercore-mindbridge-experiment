@@ -35,7 +35,7 @@ SUPABASE_ANON_KEY=your_key_here
 
 ```bash
 # yarn 1.22 is recommended
-
+cd frontend
 # install dependencies
 yarn install
 yarn audit
