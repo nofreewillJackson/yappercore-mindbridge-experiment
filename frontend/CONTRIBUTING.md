@@ -29,20 +29,23 @@ Each commit must have a SCRUM-# attached to it:
 
 Avoid repeated commit messages like "Update", "Fix again", etc.
 
-## Pull Requests
+## Code Style
 
-- Base branch: `develop`
-- Only branches associated with a SCRUM will be considered for a PR
-
-Make sure to run prettier formatter before each commit:
+Prettier for formatting and ESLint for linting. Before committing, run:
 
 ```bash
-# Check for formatting issues
-yarn format:check
-
-# Fix any formatting issues
-yarn format
+yarn format --check
+yarn format --fix # if any issues are found
 ```
+
+## Pull Request Checklist
+
+- [ ] Base branch is not `main`
+- [ ] Code compiles and runs on all platforms (`web`, `ios`, `android`)
+- [ ] `yarn format` has been run
+- [ ] PR is based on a SCRUM ticket
+- [ ] Code is formatted in accordance to ESLint
+- [ ] Imperative mood is used for commits
 
 ## Bug Reporting
 
