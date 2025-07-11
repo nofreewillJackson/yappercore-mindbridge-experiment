@@ -12,6 +12,7 @@ NoteNino is a cross-platform speech-to-text application that allows users to rec
 - [Xcode](https://developer.apple.com/xcode/)
 - [Android Studio](https://developer.android.com/studio)
 - [Expo Go](https://expo.dev/go)
+- [Yarn 1.22.22](https://yarnpkg.com)
 
 ## Setup
 
@@ -34,12 +35,11 @@ SUPABASE_ANON_KEY=your_key_here
 ## Running the Application
 
 ```bash
-# yarn 1.22 is recommended
-cd frontend
 # install dependencies
 yarn install
 yarn audit
 
+cd frontend
 # generate native (ios/android) code
 npx expo prebuild
 
