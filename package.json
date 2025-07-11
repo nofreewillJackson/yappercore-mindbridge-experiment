@@ -1,5 +1,11 @@
 {
   "name": "note-nino-monorepo",
   "private": true,
-  "workspaces": ["frontend", "backend"]
+  "workspaces": ["frontend", "backend"],
+  "scripts": {
+    "lint": "yarn workspaces run lint",
+    "type-check": "yarn workspaces run type-check",
+    "format:check": "yarn workspaces run format:check",
+    "audit": "yarn workspaces run audit"
+  }
 }
