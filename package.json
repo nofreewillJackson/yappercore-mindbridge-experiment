@@ -1,0 +1,5 @@
+{
+  "name": "note-nino-monorepo",
+  "private": true,
+  "workspaces": ["frontend", "backend"]
+}
