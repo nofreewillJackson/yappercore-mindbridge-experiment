@@ -46,3 +46,5 @@ npx expo prebuild
 # start development server with cache cleared
 npx expo start -c  # then press 's' to open in Expo Go
 ```
+
+
