@@ -1,19 +1,10 @@
+import { router } from 'expo-router';
 import { Text, View, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { colors } from '@/constants/colors';
-import Editor from '../components/Editor';
-import { useState } from 'react';
-
 import { Ionicons } from '@expo/vector-icons';
-
-function TranscribeAudio() {
-  //? Placeholder function for audio transcription
-  console.log('[HOME] Transcribing audio...');
-}
 
 export default function HomeScreen() {
   console.log('[HOME] Rendering Home Screen');
-  const [editorContent, setEditorContent] = useState('');
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['left', 'right']}>
       <View
@@ -21,51 +12,109 @@ export default function HomeScreen() {
           flex: 1,
           justifyContent: 'center',
           alignItems: 'center',
-          backgroundColor: colors.light.primary,
+          backgroundColor: 'rgb(36,35,111)',
         }}
       >
-        <Text
-          style={{
-            color: colors.light.lightSurface,
-            fontWeight: 'bold',
-            marginBottom: 20,
-          }}
-        >
-          HOME.TSX
-        </Text>
-        {/* Editor Component */}
-        <View style={{ flex: 1, marginBottom: 20 }}>
-          <Editor
-            value={editorContent}
-            onChange={setEditorContent}
-            height={200}
-            placeholder="Start writing your document..."
-          />
-        </View>
+        <Text style={{ color: 'rgb(206,229,230)' }}>HOME.TSX</Text>
+
         <TouchableOpacity
           style={{
             marginTop: 20,
-            backgroundColor: colors.light.lightSurface,
+            backgroundColor: 'rgb(238,239,91)',
             padding: 10,
             borderRadius: 5,
-            width: '90%',
+            width: '50%',
             alignItems: 'center',
             justifyContent: 'center',
             flexDirection: 'row',
-            marginBottom: '5%',
           }}
           onPress={() => {
-            console.log('[HOME] Recording transcription');
-            TranscribeAudio();
+            console.log('[HOME] Navigating to Transcription Screen');
+            router.push('/screens/transcription');
           }}
         >
           <Ionicons
-            name="mic"
+            name="mic-sharp"
             size={20}
-            color={colors.light.primary}
+            color="rgb(36,35,111)"
             style={{ marginRight: 8 }}
           />
-          <Text>Press to Record</Text>
+          <Text>GO TO TRANSCRIPTION</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={{
+            marginTop: 20,
+            backgroundColor: 'rgb(238,239,91)',
+            padding: 10,
+            borderRadius: 5,
+            width: '50%',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexDirection: 'row',
+          }}
+          onPress={() => {
+            console.log('[HOME] Navigating to Documents Screen');
+            router.push('/screens/documents');
+          }}
+        >
+          <Ionicons
+            name="folder"
+            size={20}
+            color="rgb(36,35,111)"
+            style={{ marginRight: 8 }}
+          />
+          <Text>GO TO DOCUMENTS</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={{
+            marginTop: 20,
+            backgroundColor: 'rgb(238,239,91)',
+            padding: 10,
+            borderRadius: 5,
+            width: '50%',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexDirection: 'row',
+          }}
+          onPress={() => {
+            console.log('[HOME] Navigating to LOGIN Screen');
+            router.push('/screens/login');
+          }}
+        >
+          <Ionicons
+            name="log-in"
+            size={20}
+            color="rgb(36,35,111)"
+            style={{ marginRight: 8 }}
+          />
+          <Text>GO TO LOGIN</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={{
+            marginTop: 20,
+            backgroundColor: 'rgb(238,239,91)',
+            padding: 10,
+            borderRadius: 5,
+            width: '50%',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexDirection: 'row',
+          }}
+          onPress={() => {
+            console.log('[HOME] Navigating to Settings Screen');
+            router.push('/screens/settings');
+          }}
+        >
+          <Ionicons
+            name="settings"
+            size={20}
+            color="rgb(36,35,111)"
+            style={{ marginRight: 8 }}
+          />
+          <Text>GO TO SETTINGS</Text>
         </TouchableOpacity>
       </View>
     </SafeAreaView>

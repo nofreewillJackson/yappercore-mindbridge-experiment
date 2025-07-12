@@ -1,7 +1,5 @@
 import { Stack } from 'expo-router';
-import React from 'react';
-import { colors } from '@/constants/colors';
-import { Platform } from 'react-native';
+
 /**
  * The `_layout.tsx` file defines the navigation layout and structure for all routes
  * at its directory level and below. In an Expo Router project, it acts like a wrapper
@@ -18,29 +16,101 @@ import { Platform } from 'react-native';
 // this comment is for @JoshuaEgwa, @A-J21, @AzureVauban, and @EathenW
 
 export default function RootLayout() {
+  console.log('[_LAYOUT] Rendering Layout Screen');
   return (
-    <Stack initialRouteName="index" screenOptions={{ headerShown: false }}>
-      {/* public / auth */}
-      <Stack.Screen name="index" />
-      <Stack.Screen name="welcome" />
-      <Stack.Screen name="login" />
-      <Stack.Screen name="register" />
-
+    <Stack>
+      {/* Define the default screen for the app */}
       <Stack.Screen
-        name="screens"
-        options={
-          Platform.OS !== 'web'
-            ? {
-                headerShown: true,
-                gestureEnabled: true,
-                statusBarHidden: false,
-                headerBackVisible: false,
-                headerBackTitle: '',
-                headerTitle: '',
-                headerStyle: { backgroundColor: colors.light.primary },
-              }
-            : {}
-        }
+        name="index"
+        options={{
+          title: 'Index',
+          headerShown: false,
+          animation: 'none',
+          gestureEnabled: true,
+          statusBarHidden: false,
+          //presentation: "none",
+        }}
+      />
+
+      {/* Authentication Screens */}
+      <Stack.Screen
+        name="screens/welcome"
+        options={{
+          title: 'Welcome',
+          headerShown: false,
+          animation: 'slide_from_bottom',
+          gestureEnabled: true,
+          statusBarHidden: false,
+          presentation: 'modal',
+        }}
+      />
+      <Stack.Screen
+        name="screens/login"
+        options={{
+          title: 'Sign-In',
+          headerShown: false,
+          animation: 'slide_from_bottom',
+          gestureEnabled: true,
+          statusBarHidden: false,
+          presentation: 'modal',
+        }}
+      />
+      <Stack.Screen
+        name="screens/register"
+        options={{
+          title: 'Sign-Up',
+          headerShown: false,
+          animation: 'slide_from_bottom',
+          gestureEnabled: true,
+          statusBarHidden: false,
+          presentation: 'modal',
+        }}
+      />
+
+      {/* Main Application Screens */}
+      <Stack.Screen
+        name="screens/home"
+        options={{
+          title: 'Home',
+          headerShown: false,
+          animation: 'slide_from_bottom',
+          gestureEnabled: true,
+          statusBarHidden: false,
+          presentation: 'modal',
+        }}
+      />
+      <Stack.Screen
+        name="screens/documents"
+        options={{
+          title: 'Documents',
+          headerShown: false,
+          animation: 'slide_from_bottom',
+          gestureEnabled: true,
+          statusBarHidden: false,
+          presentation: 'modal',
+        }}
+      />
+      <Stack.Screen
+        name="screens/transcription"
+        options={{
+          title: 'Transcription',
+          headerShown: false,
+          animation: 'slide_from_bottom',
+          gestureEnabled: true,
+          statusBarHidden: false,
+          presentation: 'modal',
+        }}
+      />
+      <Stack.Screen
+        name="screens/settings"
+        options={{
+          title: 'Settings',
+          headerShown: false,
+          animation: 'slide_from_bottom',
+          gestureEnabled: true,
+          statusBarHidden: false,
+          presentation: 'modal',
+        }}
       />
     </Stack>
   );

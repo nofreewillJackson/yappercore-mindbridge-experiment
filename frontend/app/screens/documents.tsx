@@ -1,46 +1,54 @@
-import { Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { Text, View, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useState } from 'react';
-import { colors } from '@/constants/colors';
-import Editor from '../components/Editor';
 
 export default function DocumentsScreen() {
-  const [editorContent, setEditorContent] = useState('');
-
   console.log('[DOCUMENTS] Rendering Documents Screen');
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['left', 'right']}>
       <View
         style={{
           flex: 1,
-          padding: 16,
-          backgroundColor: colors.light.primary,
+          justifyContent: 'center',
+          alignItems: 'center',
+          backgroundColor: 'rgb(36,35,111)',
         }}
       >
-        <Text
+        <Text style={{ color: 'rgb(206,229,230)' }}>DOCUMENTS.TSX</Text>
+        <TouchableOpacity
           style={{
-            color: colors.light.lightSurface,
-            fontSize: 24,
-            marginBottom: 20,
-            textAlign: 'center',
+            marginTop: 20,
+            backgroundColor: 'rgb(238,239,91)',
+            padding: 10,
+            borderRadius: 5,
+            width: '50%',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+          onPress={() => {
+            console.log('[DOCUMENTS] Navigating to Transcription Screen');
+            router.push('/screens/transcription');
           }}
         >
-          Document Editor
-        </Text>
-
-        {/* Editor Component */}
-        <View style={{ flex: 1, marginBottom: 20 }}>
-          <Editor
-            value={editorContent}
-            onChange={setEditorContent}
-            height={200}
-            placeholder="Start writing your document..."
-          />
-        </View>
-
-        <View
-          style={{ flexDirection: 'row', justifyContent: 'space-between' }}
-        ></View>
+          <Text>GO TO TRANSCRIPTION</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={{
+            marginTop: 20,
+            backgroundColor: 'rgb(238,239,91)',
+            padding: 10,
+            borderRadius: 5,
+            width: '50%',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+          onPress={() => {
+            console.log('[DOCUMENTS] Navigating to Home Screen');
+            router.push('/screens/home');
+          }}
+        >
+          <Text>GO TO HOME</Text>
+        </TouchableOpacity>
       </View>
     </SafeAreaView>
   );
