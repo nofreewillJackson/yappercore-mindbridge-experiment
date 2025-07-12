@@ -1,19 +1,22 @@
 {
-  "name": "notenino",
-  "main": "expo-router/entry",
-  "version": "1.0.0",
+  "name": "note-nino-monorepo",
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
   "scripts": {
-    "start": "expo start",
-    "reset-project": "node ./scripts/reset-project.js",
+    "lint": "yarn workspaces run lint",
+    "type-check": "yarn workspaces run type-check",
+    "format:check": "yarn workspaces run format:check",
+    "audit": "yarn workspaces run audit",
     "android": "expo run:android",
     "ios": "expo run:ios",
-    "web": "expo start --web",
-    "lint": "expo lint",
-    "type-check": "tsc --noEmit",
-    "format:check": "prettier --check .",
-    "format": "prettier --write ."
+    "new:adr":   "./scripts/new-adr.sh",
+    "new:scrum": "./scripts/new-scrum-note.sh"
   },
+  "version": "1.0.0",
   "dependencies": {
+<<<<<<< HEAD
     "@expo/vector-icons": "^14.1.0",
     "@react-native-async-storage/async-storage": "2.1.2",
     "@react-navigation/bottom-tabs": "^7.3.10",
@@ -72,5 +75,10 @@
     "router": {
       "root": "screens"
     }
+=======
+    "expo": "~53.0.17",
+    "react": "19.0.0",
+    "react-native": "0.79.5"
+>>>>>>> develop
   }
 }

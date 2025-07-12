@@ -2,7 +2,7 @@
 
 ## What is NoteNino
 
-A speech-to-text transcription application
+NoteNino is a cross-platform speech-to-text application that allows users to record, transcribe, and sync their conversations or meetings in real time across devices.
 
 ## Requirement
 
@@ -12,6 +12,7 @@ A speech-to-text transcription application
 - [Xcode](https://developer.apple.com/xcode/)
 - [Android Studio](https://developer.android.com/studio)
 - [Expo Go](https://expo.dev/go)
+- [Yarn 1.22.22](https://yarnpkg.com)
 
 ## Setup
 
@@ -25,6 +26,8 @@ Create a `.env` file in the root. Required keys:
 
 ```env
 OPENAI_API_KEY=your_api_key_here
+
+# OBTAIN THESE FROM https://supabase.com
 SUPABASE_URL=your_url_here
 SUPABASE_ANON_KEY=your_key_here
 ```
@@ -36,9 +39,10 @@ SUPABASE_ANON_KEY=your_key_here
 yarn install
 yarn audit
 
+cd frontend
 # generate native (ios/android) code
 npx expo prebuild
 
-# start the project
-npx expo start -c   # press s for Expo Go
+# start development server with cache cleared
+npx expo start -c  # then press 's' to open in Expo Go
 ```

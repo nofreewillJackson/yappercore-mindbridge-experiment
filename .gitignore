@@ -37,9 +37,11 @@ yarn-error.*
 *.tsbuildinfo
 
 
-# misc
+# misc 
 app-example
 *.sh
+# except for scripts folder
+!scripts/*.sh 
 *.log
 *.txt
 ios
@@ -49,5 +51,13 @@ android
 .logs
 *.gypi
 build
+<<<<<<< HEAD
 package-lock.json
 yarn.lock
+=======
+
+
+
+# expo app(front end)
+expo-env.d.ts
+>>>>>>> develop
