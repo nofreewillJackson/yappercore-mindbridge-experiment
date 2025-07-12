@@ -10,7 +10,9 @@
     "format:check": "yarn workspaces run format:check",
     "audit": "yarn workspaces run audit",
     "android": "expo run:android",
-    "ios": "expo run:ios"
+    "ios": "expo run:ios",
+    "new:adr":   "./scripts/new-adr.sh",
+    "new:scrum": "./scripts/new-scrum-note.sh"
   },
   "version": "1.0.0",
   "dependencies": {
