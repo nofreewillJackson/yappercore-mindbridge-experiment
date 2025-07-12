@@ -52,7 +52,7 @@ export default function DocumentsScreen() {
             }}
             onPress={() => {
               console.log('[DOCUMENTS] Navigating to Transcription Screen');
-              router.push('/screens/transcription');
+              router.push('../screens/transcription');
             }}
           >
             <Text style={{ fontWeight: 'bold' }}>TRANSCRIPTION</Text>
@@ -69,7 +69,7 @@ export default function DocumentsScreen() {
             }}
             onPress={() => {
               console.log('[DOCUMENTS] Navigating to Home Screen');
-              router.push('/screens/home');
+              router.push('../screens/home');
             }}
           >
             <Text style={{ fontWeight: 'bold' }}>HOME</Text>
