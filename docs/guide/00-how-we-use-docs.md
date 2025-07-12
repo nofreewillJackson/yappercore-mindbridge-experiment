@@ -57,11 +57,6 @@ yarn new:scrum    # runs scripts/new-scrum-note.sh
 yarn new:adr   # script prompts: e.g. ticket ID → SCRUM-1234, short desc → select-postgres
 
 
-# 3) Lint & Verify Formats
-
-yarn lint         # ESLint across workspaces
-yarn type-check   # TypeScript checks across workspaces
-yarn format:check # Prettier check across workspaces
 ```
 
 
