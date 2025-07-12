@@ -31,15 +31,7 @@ Avoid repeated commit messages like "Update", "Fix again", etc.
 
 ## Code Style
 
-<<<<<<< HEAD
-- Base branch: `develop`
-- Only branches associated with a SCRUM will be considered for a PR
-- The code must compile (`npx expo prebuild`) and run on all platforms (`npx expo start -c`, `web`,`ios`,`android`)
-
-Make sure to run prettier formatter before each commit:
-=======
 Prettier for formatting and ESLint for linting. Before committing, run:
->>>>>>> develop
 
 ```bash
 yarn format --check
