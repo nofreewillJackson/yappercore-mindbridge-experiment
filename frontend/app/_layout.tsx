@@ -16,6 +16,7 @@ import { Platform } from 'react-native';
 //? This allows you to conditionally render screens based on authentication status.
 // import { AuthProvider } from "../context/AuthContext"; // Example context provider
 // this comment is for @JoshuaEgwa, @A-J21, @AzureVauban, and @EathenW
+
 export default function RootLayout() {
   return (
     <Stack initialRouteName="index" screenOptions={{ headerShown: false }}>
