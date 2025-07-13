@@ -61,9 +61,9 @@ frontend/
 * 
 ```
 
-- Get more ideas from low-fidelity wireframes
-- Replace the buttons with a navibar component on screens with expected heavy traffic
-- Add header for Mobile UIs, keep header hidden for web UI
+- [x] Get more ideas from low-fidelity wireframes
+- [x] Implement Navigation Bar for main screens
+- [x] Add header for Mobile UIs, keep header hidden for web UI
 - Implement basic Home screen for mobile
 - implement basic Home screen for web
 
