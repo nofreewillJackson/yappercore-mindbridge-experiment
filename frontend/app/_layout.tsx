@@ -30,7 +30,6 @@ export default function RootLayout() {
 
       {/* you can also push deep/detail screens here or 
           under screens/ */}
-      <Stack.Screen name="transcription" />
     </Stack>
   );
 }

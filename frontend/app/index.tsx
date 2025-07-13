@@ -17,9 +17,10 @@ export default function Index() {
 
   useEffect(() => {
     console.log('[INDEX] Redirecting to Welcome screen');
-    // Add a small delay to ensure the Root Layout has finished mounting
+
+    //! Add a small delay to ensure the Root Layout has finished mounting
     const timer = setTimeout(() => {
-      router.replace('/screens/welcome');
+      router.replace('/welcome');
     }, 100);
 
     return () => clearTimeout(timer);

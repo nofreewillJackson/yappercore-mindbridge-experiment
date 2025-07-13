@@ -9,7 +9,7 @@ import {
   Image,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { styles } from '../../styles/login-reg.styles';
+import { styles } from '../styles/login-reg.styles';
 
 export default function LoginScreen() {
   const [email, setEmail] = useState('');
@@ -49,7 +49,7 @@ export default function LoginScreen() {
           </TouchableOpacity>
           <View style={{ flexDirection: 'row', marginTop: 16 }}>
             <Text style={{ color: '#fff' }}> Don&apos;t have an account? </Text>
-            <TouchableOpacity onPress={() => router.push('/screens/register')}>
+            <TouchableOpacity onPress={() => router.push('/register')}>
               <Text style={{ color: '#ffd600', fontWeight: 'bold' }}>
                 Register
               </Text>
@@ -64,19 +64,19 @@ export default function LoginScreen() {
           <View style={styles.socialButtonRow}>
             <TouchableOpacity style={styles.socialButton}>
               <Image
-                source={require('../../assets/images/google.png')}
+                source={require('../assets/images/google.png')}
                 style={styles.socialIcon}
               />
             </TouchableOpacity>
             <TouchableOpacity style={styles.socialButton}>
               <Image
-                source={require('../../assets/images/facebook.png')}
+                source={require('../assets/images/facebook.png')}
                 style={styles.socialIcon}
               />
             </TouchableOpacity>
             <TouchableOpacity style={styles.socialButton}>
               <Image
-                source={require('../../assets/images/apple.jpg')}
+                source={require('../assets/images/apple.jpg')}
                 style={styles.socialIcon}
               />
             </TouchableOpacity>
