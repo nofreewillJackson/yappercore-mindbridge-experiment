@@ -16,7 +16,7 @@ export default function HomeScreen() {
           backgroundColor: colors.light.primary,
         }}
       >
-        <Text style={{ color: 'rgb(206,229,230)' }}>HOME.TSX</Text>
+        <Text style={{ color: colors.light.lightSurface }}>HOME.TSX</Text>
 
         <TouchableOpacity
           style={{
