@@ -15,12 +15,12 @@ export default function DocumentsScreen() {
         style={{
           flex: 1,
           padding: 16,
-          backgroundColor: colors.light.midnightText,
+          backgroundColor: colors.light.primary,
         }}
       >
         <Text
           style={{
-            color: colors.light.vibrantAccent,
+            color: colors.light.lightSurface,
             fontSize: 24,
             marginBottom: 20,
             textAlign: 'center',
@@ -43,7 +43,7 @@ export default function DocumentsScreen() {
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           <TouchableOpacity
             style={{
-              backgroundColor: colors.light.vibrantAccent,
+              backgroundColor: colors.light.lightSurface,
               padding: 15,
               borderRadius: 8,
               flex: 1,
@@ -60,7 +60,7 @@ export default function DocumentsScreen() {
 
           <TouchableOpacity
             style={{
-              backgroundColor: colors.light.vibrantAccent,
+              backgroundColor: colors.light.lightSurface,
               padding: 15,
               borderRadius: 8,
               flex: 1,

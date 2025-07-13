@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { Text, View, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { colors } from '@/constants/colors';
 
 export default function TranscriptionScreen() {
   console.log('[TRANSCRIPTION] Rendering Transcription Screen');
@@ -11,14 +12,14 @@ export default function TranscriptionScreen() {
           flex: 1,
           justifyContent: 'center',
           alignItems: 'center',
-          backgroundColor: 'rgb(36,35,111)',
+          backgroundColor: colors.light.primary,
         }}
       >
-        <Text style={{ color: 'rgb(206,229,230)' }}>TRANSCRIPTION.TSX</Text>
+        <Text style={{ color: colors.light.lightSurface }}>TRANSCRIPTION.TSX</Text>
         <TouchableOpacity
           style={{
             marginTop: 20,
-            backgroundColor: 'rgb(238,239,91)',
+            backgroundColor: colors.light.lightSurface,
             padding: 10,
             borderRadius: 5,
             width: '50%',
@@ -35,7 +36,7 @@ export default function TranscriptionScreen() {
         <TouchableOpacity
           style={{
             marginTop: 20,
-            backgroundColor: 'rgb(238,239,91)',
+            backgroundColor: colors.light.lightSurface,
             padding: 10,
             borderRadius: 5,
             width: '50%',
