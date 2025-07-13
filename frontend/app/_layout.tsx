@@ -1,6 +1,7 @@
 import { Stack } from 'expo-router';
 import React from 'react';
 import { colors } from '@/constants/colors';
+import { Platform } from 'react-native';
 /**
  * The `_layout.tsx` file defines the navigation layout and structure for all routes
  * at its directory level and below. In an Expo Router project, it acts like a wrapper
@@ -24,23 +25,22 @@ export default function RootLayout() {
       <Stack.Screen name="login" />
       <Stack.Screen name="register" />
 
-      {/* once you hit anything under /screens, Expo-Router
-          will hand control to screens/_layout.tsx */}
       <Stack.Screen
         name="screens"
-        options={{
-          headerShown: true,
-          gestureEnabled: true,
-          statusBarHidden: false,
-          headerBackVisible: false,
-          headerBackTitle: '',
-          headerTitle: '',
-          headerStyle: { backgroundColor: colors.light.primary },
-        }}
+        options={
+          Platform.OS !== 'web'
+            ? {
+                headerShown: true,
+                gestureEnabled: true,
+                statusBarHidden: false,
+                headerBackVisible: false,
+                headerBackTitle: '',
+                headerTitle: '',
+                headerStyle: { backgroundColor: colors.light.primary },
+              }
+            : {}
+        }
       />
-
-      {/* you can also push deep/detail screens here or 
-          under screens/ */}
     </Stack>
   );
 }
