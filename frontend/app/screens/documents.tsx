@@ -41,7 +41,6 @@ export default function DocumentsScreen() {
 
         {/* Navigation Buttons */}
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-  
           <TouchableOpacity
             style={{
               backgroundColor: colors.light.lightSurface,

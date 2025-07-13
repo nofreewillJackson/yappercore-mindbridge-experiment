@@ -10,7 +10,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function NotFoundScreen() {
-  console.log('NotFoundScreen rendered');
+  console.log('[SCREEN-404] rendered');
   const router = useRouter();
 
   return (
@@ -23,7 +23,9 @@ export default function NotFoundScreen() {
           },
         ]}
       >
-        <Text style={[styles.title, { color: colors.light.lightSurface }]}>404</Text>
+        <Text style={[styles.title, { color: colors.light.lightSurface }]}>
+          404
+        </Text>
         <Text style={[styles.subtitle, { color: colors.light.lightSurface }]}>
           Page Not Found
         </Text>
@@ -37,12 +39,7 @@ export default function NotFoundScreen() {
             },
           ]}
         >
-          <Text
-            style={[
-              styles.buttonText,
-              { color: colors.light.text },
-            ]}
-          >
+          <Text style={[styles.buttonText, { color: colors.light.text }]}>
             Go Back
           </Text>
         </Pressable>
