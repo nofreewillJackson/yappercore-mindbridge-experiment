@@ -41,23 +41,7 @@ export default function DocumentsScreen() {
 
         {/* Navigation Buttons */}
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-          <TouchableOpacity
-            style={{
-              backgroundColor: colors.light.lightSurface,
-              padding: 15,
-              borderRadius: 8,
-              flex: 1,
-              marginRight: 10,
-              alignItems: 'center',
-            }}
-            onPress={() => {
-              console.log('[DOCUMENTS] Navigating to Transcription Screen');
-              router.push('../screens/transcription');
-            }}
-          >
-            <Text style={{ fontWeight: 'bold' }}>TRANSCRIPTION</Text>
-          </TouchableOpacity>
-
+  
           <TouchableOpacity
             style={{
               backgroundColor: colors.light.lightSurface,

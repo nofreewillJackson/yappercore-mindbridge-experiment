@@ -31,7 +31,7 @@ export default function HomeScreen() {
           }}
           onPress={() => {
             console.log('[HOME] Navigating to Transcription Screen');
-            router.push('/screens/transcription');
+            router.push('/screens/_notfound');
           }}
         >
           <Ionicons
