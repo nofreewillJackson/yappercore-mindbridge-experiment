@@ -1,4 +1,5 @@
 import { Stack } from 'expo-router';
+import React from 'react';
 
 /**
  * The `_layout.tsx` file defines the navigation layout and structure for all routes
@@ -12,103 +13,24 @@ import { Stack } from 'expo-router';
 //? when implementing authentication, wrap the entire app in an authentication provider
 //? to manage user state and access control across all screens.
 //? This allows you to conditionally render screens based on authentication status.
-// import { AuthProvider } from "../context/AuthContext"; // Example context provider
+// import { AuthProvider } from "../context/AuthConqtext"; // Example context provider
 // this comment is for @JoshuaEgwa, @A-J21, @AzureVauban, and @EathenW
-
 export default function RootLayout() {
-  console.log('[_LAYOUT] Rendering Layout Screen');
   return (
-    <Stack>
-      {/* Define the default screen for the app */}
-      <Stack.Screen
-        name="index"
-        options={{
-          title: 'Index',
-          headerShown: false,
-          animation: 'none',
-          gestureEnabled: true,
-          statusBarHidden: false,
-        }}
-      />
+    <Stack initialRouteName="index" screenOptions={{ headerShown: false }}>
+      {/* public / auth */}
+      <Stack.Screen name="index" />
+      <Stack.Screen name="welcome" />
+      <Stack.Screen name="login" />
+      <Stack.Screen name="register" />
 
-      {/* Authentication Screens */}
-      <Stack.Screen
-        name="screens/welcome"
-        options={{
-          title: 'Welcome',
-          headerShown: false,
-          animation: 'slide_from_bottom',
-          gestureEnabled: true,
-          statusBarHidden: false,
-        }}
-      />
-      <Stack.Screen
-        name="screens/login"
-        options={{
-          title: 'Sign-In',
-          headerShown: false,
-          animation: 'slide_from_bottom',
-          gestureEnabled: true,
-          statusBarHidden: false,
-        }}
-      />
-      <Stack.Screen
-        name="screens/register"
-        options={{
-          title: 'Sign-Up',
-          headerShown: false,
-          animation: 'slide_from_bottom',
-          gestureEnabled: true,
-          statusBarHidden: false,
-    
-        }}
-      />
+      {/* once you hit anything under /screens, Expo-Router
+          will hand control to screens/_layout.tsx */}
+      <Stack.Screen name="screens" />
 
-      {/* Main Application Screens */}
-      <Stack.Screen
-        name="screens/home"
-        options={{
-          title: 'Home',
-          headerShown: false,
-          animation: 'slide_from_bottom',
-          gestureEnabled: true,
-          statusBarHidden: false,
-    
-        }}
-      />
-      <Stack.Screen
-        name="screens/documents"
-        options={{
-          title: 'Documents',
-          headerShown: false,
-          animation: 'slide_from_bottom',
-          gestureEnabled: true,
-          statusBarHidden: false,
-        
-        }}
-      />
-      <Stack.Screen
-        name="screens/transcription"
-        options={{
-          title: 'Transcription',
-          headerShown: false,
-          animation: 'slide_from_bottom',
-          gestureEnabled: true,
-          statusBarHidden: false,
-      
-        }}
-      />
-      <Stack.Screen
-        name="screens/settings"
-        options={{
-          title: 'Settings',
-          headerShown: false,
-          animation: 'slide_from_bottom',
-          gestureEnabled: true,
-          statusBarHidden: false,
-       
-        }}
-      />
+      {/* you can also push deep/detail screens here or 
+          under screens/ */}
+      <Stack.Screen name="transcription" />
     </Stack>
   );
 }
