@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { Text, View, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import { colors } from '@/constants/colors';
 
 export default function HomeScreen() {
   console.log('[HOME] Rendering Home Screen');
@@ -12,7 +13,7 @@ export default function HomeScreen() {
           flex: 1,
           justifyContent: 'center',
           alignItems: 'center',
-          backgroundColor: 'rgb(36,35,111)',
+          backgroundColor: colors.light.primary,
         }}
       >
         <Text style={{ color: 'rgb(206,229,230)' }}>HOME.TSX</Text>
@@ -20,7 +21,7 @@ export default function HomeScreen() {
         <TouchableOpacity
           style={{
             marginTop: 20,
-            backgroundColor: 'rgb(238,239,91)',
+            backgroundColor: colors.light.lightSurface,
             padding: 10,
             borderRadius: 5,
             width: '50%',
@@ -45,7 +46,7 @@ export default function HomeScreen() {
         <TouchableOpacity
           style={{
             marginTop: 20,
-            backgroundColor: 'rgb(238,239,91)',
+            backgroundColor: colors.light.lightSurface,
             padding: 10,
             borderRadius: 5,
             width: '50%',
@@ -70,7 +71,7 @@ export default function HomeScreen() {
         <TouchableOpacity
           style={{
             marginTop: 20,
-            backgroundColor: 'rgb(238,239,91)',
+            backgroundColor: colors.light.lightSurface,
             padding: 10,
             borderRadius: 5,
             width: '50%',
@@ -95,7 +96,7 @@ export default function HomeScreen() {
         <TouchableOpacity
           style={{
             marginTop: 20,
-            backgroundColor: 'rgb(238,239,91)',
+            backgroundColor: colors.light.lightSurface,
             padding: 10,
             borderRadius: 5,
             width: '50%',
