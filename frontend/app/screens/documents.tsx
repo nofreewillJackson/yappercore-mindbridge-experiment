@@ -1,5 +1,4 @@
-import { router } from 'expo-router';
-import { Text, View, TouchableOpacity } from 'react-native';
+import { Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useState } from 'react';
 import { colors } from '@/constants/colors';
@@ -39,25 +38,9 @@ export default function DocumentsScreen() {
           />
         </View>
 
-        {/* Navigation Buttons */}
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-          <TouchableOpacity
-            style={{
-              backgroundColor: colors.light.lightSurface,
-              padding: 15,
-              borderRadius: 8,
-              flex: 1,
-              marginLeft: 10,
-              alignItems: 'center',
-            }}
-            onPress={() => {
-              console.log('[DOCUMENTS] Navigating to Home Screen');
-              router.push('../screens/home');
-            }}
-          >
-            <Text style={{ fontWeight: 'bold' }}>HOME</Text>
-          </TouchableOpacity>
-        </View>
+        <View
+          style={{ flexDirection: 'row', justifyContent: 'space-between' }}
+        ></View>
       </View>
     </SafeAreaView>
   );
