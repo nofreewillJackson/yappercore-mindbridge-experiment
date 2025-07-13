@@ -42,14 +42,6 @@ function WelcomeContent() {
     console.log('[WELCOME] Navigating to Register Screen');
     router.push('/register');
   };
-  const handlePressHome = async () => {
-    //? COMMENTED OUT TOAST FOR NOW, TOAST WILL BE REINTRODUCED LATER
-    //? console.log('[WELCOME] Showing Toast Message');
-    //? toast.show('Hello World');
-    //? await new Promise(resolve => setTimeout(resolve, 1000));
-    console.log('[WELCOME] Navigating to Register Screen');
-    router.push('/screens/home');
-  };
 
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['left', 'right']}>
@@ -76,11 +68,6 @@ function WelcomeContent() {
             <View style={styles.buttonContent}>
               <Text style={styles.buttonText}>Sign Up</Text>
               <AntDesign name="caretright" size={20} color="black" />
-            </View>
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.button} onPress={handlePressHome}>
-            <View style={styles.buttonContent}>
-              <Text style={styles.buttonText}>Home</Text>
             </View>
           </TouchableOpacity>
         </View>
