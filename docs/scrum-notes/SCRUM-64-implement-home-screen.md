@@ -47,6 +47,20 @@ frontend/
         └── settings.tsx       # tab 3, options
 ```
 
+## Adding another state to the Home Screen
+
+```zsh
+home.tsx
+├── TranscribeAudio                             # placeholder live transcription function
+├── UploadAudio                                 # placeholder upload audio function
+├── DefaultScreenView                           # default state, live transcription
+├── UploadScreenView                            # rendering for upload-audio state
+└── HomeScreen (default export)
+    ├── useState (editorContent, screenState)   
+    └── Conditional Render                      # conditional depending on current state of screen
+        ├── DefaultScreenView                   # live-transcription
+        └── UploadScreenView                    # upload audio feature parity with yapper-gorns
+```
 ### Next Steps
 
 #### Implement basic Home screen
@@ -55,9 +69,7 @@ frontend/
 - [x] Add header for Mobile UIs, keep header hidden for web UI
 - [x] Implement vertical Navigation Bar for web
 - [x] Implement tentative live-transcribe menu on home screen
-- [ ] Implement tentative upload-transcribe menu on home screen
-- [ ] Install and use Pan.Gesture() so the user can use a swiping gesture
-to navigation between these two menus (🚩 Need to decide if swiping should be allowed just between live transcribe and non-live transcribe for home, **or** should swiping be used to navigate between all screens)
+- [x] Implement tentative upload-transcribe menu on home screen
 
 ----
 
