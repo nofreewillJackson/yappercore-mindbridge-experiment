@@ -24,6 +24,30 @@ yourself technical debt. The reason for this is due to the fact that there are m
 many possibilities to add or remove features that can can increase the need to go back and completely revise how
 the mockup is created.
 
+
+## Add Bottom Navigation Bar
+
+- Adding the navigation bar requires a sub-root `_layout.tsx`. The reason being is the fact that 
+
+```zsh
+frontend/
+└── app/
+    ├── _layout.tsx            # inital structure
+    ├── index.tsx              # landing
+    ├── welcome.tsx            # authentication
+    ├── login.tsx              # authentication
+    ├── register.tsx           # authentication
+    ├── components/
+    │   ├── Editor.tsx
+    │   └── Navibar.tsx        
+    └── screens/               # for main screens
+        ├── _layout.tsx        # renders `<Navibar/> component`
+        ├── home.tsx           # tab 1, primary function of the app - transcribing
+        ├── documents.tsx      # tab 2, view transcriptions
+        └── settings.tsx       # tab 3, options
+        └── transcription.tsx  # tab 4, tentative, not much purpose for now
+```
+
 ### Next Steps
 
 ```zsh
@@ -42,5 +66,4 @@ the mockup is created.
 - Add header for Mobile UIs, keep header hidden for web UI
 - Implement basic Home screen for mobile
 - implement basic Home screen for web
-
 
