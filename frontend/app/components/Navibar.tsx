@@ -2,7 +2,7 @@ import React from 'react';
 import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { colors } from '@/constants/colors';
-
+import { Text } from 'react-native';
 /**
  * Navibar component that renders a bottom tab navigator with four screens:
  * home, documents, settings, and transcription.
@@ -25,18 +25,18 @@ export default function Navibar() {
       <Tabs.Screen
         name="home"
         options={{
-          title: 'Home',
+          title: 'Transcribe',
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="home" size={size} color={color} />
+            <Ionicons name="mic" size={size} color={color} />
           ),
         }}
       />
       <Tabs.Screen
         name="documents"
         options={{
-          title: 'Docs',
+          title: 'Transcripts',
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="home" size={size} color={color} />
+            <Ionicons name="document-text" size={size} color={color} />
           ),
         }}
       />
@@ -52,9 +52,12 @@ export default function Navibar() {
       <Tabs.Screen
         name="transcription"
         options={{
-          title: 'Transcription',
+          title: 'N/A',
+          tabBarLabel: () => (
+            <Text style={{ color: '#991b1b', fontSize: 12 }}>N/A</Text>
+          ),
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="mic" size={size} color={color} />
+            <Ionicons name="logo-buffer" size={size} color="#991b1b" />
           ),
         }}
       />
