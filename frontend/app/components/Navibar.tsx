@@ -50,7 +50,7 @@ export default function Navibar() {
         }}
       />
       <Tabs.Screen
-        name="transcription"
+        name="_notfound"
         options={{
           title: 'N/A',
           tabBarLabel: () => (
