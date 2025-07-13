@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Text, View } from 'react-native';
+import { Text, View, Platform } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -20,7 +20,11 @@ export default function Index() {
 
     //! Add a small delay to ensure the Root Layout has finished mounting
     const timer = setTimeout(() => {
-      router.replace('/welcome');
+      if (Platform.OS === 'web') {
+        router.replace('/login');
+      } else {
+        router.replace('/welcome');
+      }
     }, 100);
 
     return () => clearTimeout(timer);

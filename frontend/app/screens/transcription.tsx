@@ -15,7 +15,9 @@ export default function TranscriptionScreen() {
           backgroundColor: colors.light.primary,
         }}
       >
-        <Text style={{ color: colors.light.lightSurface }}>TRANSCRIPTION.TSX</Text>
+        <Text style={{ color: colors.light.lightSurface }}>
+          TRANSCRIPTION.TSX
+        </Text>
         <TouchableOpacity
           style={{
             marginTop: 20,
