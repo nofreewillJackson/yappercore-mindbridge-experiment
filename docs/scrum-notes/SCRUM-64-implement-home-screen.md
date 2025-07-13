@@ -50,10 +50,15 @@ frontend/
 
 ### Next Steps
 
+- Implement basic Home screen
 - [x] Get more ideas from low-fidelity wireframes
 - [x] Implement bottom horizontal Navigation Bar for mobile
 - [x] Add header for Mobile UIs, keep header hidden for web UI
-- [ ] Implement vertical Navigation Bar for web
-- Implement basic Home screen for mobile
-- implement basic Home screen for web
+- [x] Implement vertical Navigation Bar for web
+- [x] Implement tentative live-transcribe menu on home screen
+- [ ] Implement tentative upload-transcribe menu on home screen
+- [ ] Install and use Pan.Gesture() so the user can use a swiping gesture
+to navigation between these two menus
+
+
 
