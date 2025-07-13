@@ -50,20 +50,10 @@ frontend/
 
 ### Next Steps
 
-```zsh
-* abcdefg Merge branch 'SCRUM-64-Implement-Home-Screen' into `develop`
-|\  
-| * 0000c64 SCRUM-64 Implement Home Screen for Web UI
-| * 0000b64 SCRUM-64 Implement Home Screen for Mobile UI
-| * 0000a64 SCRUM-64 Add navibar component
-| * 0000000 Where I'm at currently
-|/
-* 
-```
-
 - [x] Get more ideas from low-fidelity wireframes
-- [x] Implement Navigation Bar for main screens
+- [x] Implement bottom horizontal Navigation Bar for mobile
 - [x] Add header for Mobile UIs, keep header hidden for web UI
+- [ ] Implement vertical Navigation Bar for web
 - Implement basic Home screen for mobile
 - implement basic Home screen for web
 
