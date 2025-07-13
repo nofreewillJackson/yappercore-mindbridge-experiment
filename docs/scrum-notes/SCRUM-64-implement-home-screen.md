@@ -45,12 +45,11 @@ frontend/
         ├── home.tsx           # tab 1, primary function of the app - transcribing
         ├── documents.tsx      # tab 2, view transcriptions
         └── settings.tsx       # tab 3, options
-        └── transcription.tsx  # tab 4, tentative, not much purpose for now
 ```
 
 ### Next Steps
 
-- Implement basic Home screen
+#### Implement basic Home screen
 - [x] Get more ideas from low-fidelity wireframes
 - [x] Implement bottom horizontal Navigation Bar for mobile
 - [x] Add header for Mobile UIs, keep header hidden for web UI
@@ -58,7 +57,14 @@ frontend/
 - [x] Implement tentative live-transcribe menu on home screen
 - [ ] Implement tentative upload-transcribe menu on home screen
 - [ ] Install and use Pan.Gesture() so the user can use a swiping gesture
-to navigation between these two menus
+to navigation between these two menus (🚩 Need to decide if swiping should be allowed just between live transcribe and non-live transcribe for home, **or** should swiping be used to navigate between all screens)
 
+----
 
+### Changes to consider in the future
 
+- Replace the current Editor UI component with a Editor component from an UI library (SCRUM-46) to support more tailwind css customization
+
+- Modify horizontal taskbar to be visibility toggle on web (SCRUM-46,SCRUM-Implement-Settings)
+
+- Replace `<touchableopacity>` buttons with `<button>` from @react-native-paper
