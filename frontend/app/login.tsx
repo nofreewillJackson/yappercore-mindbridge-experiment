@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { styles } from '../styles/login-reg.styles';
+import { colors } from '@/constants/colors';
 
 export default function LoginScreen() {
   const [email, setEmail] = useState('');
@@ -50,11 +51,30 @@ export default function LoginScreen() {
           <View style={{ flexDirection: 'row', marginTop: 16 }}>
             <Text style={{ color: '#fff' }}> Don&apos;t have an account? </Text>
             <TouchableOpacity onPress={() => router.push('/register')}>
-              <Text style={{ color: '#ffd600', fontWeight: 'bold' }}>
+              <Text
+                style={{ color: colors.light.lightSurface, fontWeight: 'bold' }}
+              >
                 Register
               </Text>
             </TouchableOpacity>
           </View>
+
+          <View
+            style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4 }}
+          >
+            <Text style={{ color: 'gray' }}>Don&apos;t want an account? </Text>
+            <TouchableOpacity
+              onPress={() => router.push('/screens/home')}
+              style={{ marginLeft: 4 }}
+            >
+              <Text
+                style={{ color: colors.light.lightSurface, fontWeight: 'bold' }}
+              >
+                Continue as Guest
+              </Text>
+            </TouchableOpacity>
+          </View>
+
           <View style={styles.dividerContainer}>
             <View style={styles.line} />
             <Text style={styles.orText}>or login with</Text>
