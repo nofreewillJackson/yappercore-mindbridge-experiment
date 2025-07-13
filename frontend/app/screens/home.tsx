@@ -80,7 +80,7 @@ export default function HomeScreen() {
           }}
           onPress={() => {
             console.log('[HOME] Navigating to LOGIN Screen');
-            router.push('/screens/login');
+            router.push('/login');
           }}
         >
           <Ionicons
