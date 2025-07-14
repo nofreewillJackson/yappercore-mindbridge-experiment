@@ -55,18 +55,6 @@ export default function Navibar() {
             ),
           }}
         />
-        <Tabs.Screen
-          name="_notfound"
-          options={{
-            title: 'N/A',
-            tabBarLabel: () => (
-              <Text style={{ color: '#991b1b', fontSize: 12 }}>N/A</Text>
-            ),
-            tabBarIcon: ({ color, size }) => (
-              <Ionicons name="logo-buffer" size={size} color="#991b1b" />
-            ),
-          }}
-        />
       </Tabs>
     );
   }
@@ -208,7 +196,6 @@ export default function Navibar() {
           <Tabs.Screen name="home" />
           <Tabs.Screen name="documents" />
           <Tabs.Screen name="settings" />
-          <Tabs.Screen name="_notfound" />
         </Tabs>
       </View>
     </View>
