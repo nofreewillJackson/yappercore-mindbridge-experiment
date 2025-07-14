@@ -16,16 +16,16 @@ Implement a basic and tentative verison of the home screen based of a low fideli
 ## ✅ Learnings & Next Steps
 
 ### Learnings
-- Based on further research into UI design, the Home screen typically serves as the place to do the app's primary
-function, e.g live-transcription.
+- Based on further research into UI design, the Home screen typically serves as
+the place to do the app's primary function, e.g live-transcription.
 
-- Home screen mockups are very heavily invovled, you cannot rush or quickly mockup a home screen without creating
-yourself technical debt. The reason for this is due to the fact that there are many ways to organize a screen, and
-many possibilities to add or remove features that can can increase the need to go back and completely revise how
-the mockup is created.
+- Designing home screen mockups is a complex process that shouldn’t be rushed.
+Quickly assembling a mockup can lead to technical debt, as the home screen
+often supports multiple layout strategies and potential features. These
+variables can result in significant rework if not thoughtfully considered from
+the beginning.
 
-
-## Add Bottom Navigation Bar
+## Add Navigation Bar
 
 - Adding the navigation bar requires a sub-root `_layout.tsx`. The reason being is the fact that 
 
@@ -37,6 +37,7 @@ frontend/
     ├── welcome.tsx            # authentication
     ├── login.tsx              # authentication
     ├── register.tsx           # authentication
+    ├── notfound.tsx           # error 404 screen
     ├── components/
     │   ├── Editor.tsx
     │   └── Navibar.tsx        
@@ -45,6 +46,29 @@ frontend/
         ├── home.tsx           # tab 1, primary function of the app - transcribing
         ├── documents.tsx      # tab 2, view transcriptions
         └── settings.tsx       # tab 3, options
+```
+
+```zsh
+# Navibar.tsx
+Navibar
+├── if (Platform.OS !== 'web') → Mobile Layout
+│   └── <Tabs>
+│       ├── Tabs.Screen name="home"         # Transcribe 
+│       ├── Tabs.Screen name="documents"    # Transcripts (Documents)
+│       └── Tabs.Screen name="settings"     # Settings
+└── else → Web Layout
+    └── <View flexDirection="row">
+        ├── Sidebar (Vertical Navigation)
+        │   ├── App Title: "NoteNino"
+        │   ├── Link href="/screens/home"        # Transcribe 
+        │   ├── Link href="/screens/documents"   # Transcripts (Documents)
+        │   ├── Link href="/screens/settings"    # Settings
+        │   └── Link href="../login"             # Log out
+        └── Main Content Area
+            └── <Tabs screenOptions tabBarStyle=hidden>
+                ├── Tabs.Screen name="home"
+                ├── Tabs.Screen name="documents"
+                └── Tabs.Screen name="settings"
 ```
 
 ## Adding another state to the Home Screen
@@ -71,7 +95,9 @@ home.tsx
 - [x] Implement tentative live-transcribe menu on home screen
 - [x] Implement tentative upload-transcribe menu on home screen
 
-----
+#### Further on each state of the home screen in another task
+- make a task for working on the live-transcription (default) state
+- make a task for working on the upload audio for feature parity on the 'upload' state of the home screen
 
 ### Changes to consider in the future
 
@@ -80,3 +106,8 @@ home.tsx
 - Modify horizontal taskbar to be visibility toggle on web (SCRUM-46,SCRUM-Implement-Settings)
 
 - Replace `<touchableopacity>` buttons with `<button>` from @react-native-paper
+
+- **Favorites** tab on the navigation bar to quickly access starred or important transcription documents.
+
+- **Profile** tab to manage user account settings, session, or logout actions.
+
