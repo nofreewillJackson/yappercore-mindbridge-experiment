@@ -9,7 +9,8 @@ import {
   Image,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { styles } from '../../styles/login-reg.styles';
+import { styles } from '../styles/login-reg.styles';
+import { colors } from '@/constants/colors';
 
 export default function LoginScreen() {
   const [email, setEmail] = useState('');
@@ -49,12 +50,31 @@ export default function LoginScreen() {
           </TouchableOpacity>
           <View style={{ flexDirection: 'row', marginTop: 16 }}>
             <Text style={{ color: '#fff' }}> Don&apos;t have an account? </Text>
-            <TouchableOpacity onPress={() => router.push('/screens/register')}>
-              <Text style={{ color: '#ffd600', fontWeight: 'bold' }}>
+            <TouchableOpacity onPress={() => router.push('/register')}>
+              <Text
+                style={{ color: colors.light.lightSurface, fontWeight: 'bold' }}
+              >
                 Register
               </Text>
             </TouchableOpacity>
           </View>
+
+          <View
+            style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4 }}
+          >
+            <Text style={{ color: 'gray' }}>Don&apos;t want an account? </Text>
+            <TouchableOpacity
+              onPress={() => router.push('/screens/home')}
+              style={{ marginLeft: 4 }}
+            >
+              <Text
+                style={{ color: colors.light.lightSurface, fontWeight: 'bold' }}
+              >
+                Continue as Guest
+              </Text>
+            </TouchableOpacity>
+          </View>
+
           <View style={styles.dividerContainer}>
             <View style={styles.line} />
             <Text style={styles.orText}>or login with</Text>
@@ -64,19 +84,19 @@ export default function LoginScreen() {
           <View style={styles.socialButtonRow}>
             <TouchableOpacity style={styles.socialButton}>
               <Image
-                source={require('../../assets/images/google.png')}
+                source={require('../assets/images/google.png')}
                 style={styles.socialIcon}
               />
             </TouchableOpacity>
             <TouchableOpacity style={styles.socialButton}>
               <Image
-                source={require('../../assets/images/facebook.png')}
+                source={require('../assets/images/facebook.png')}
                 style={styles.socialIcon}
               />
             </TouchableOpacity>
             <TouchableOpacity style={styles.socialButton}>
               <Image
-                source={require('../../assets/images/apple.jpg')}
+                source={require('../assets/images/apple.jpg')}
                 style={styles.socialIcon}
               />
             </TouchableOpacity>

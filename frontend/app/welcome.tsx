@@ -6,7 +6,7 @@ import React from 'react';
 import { colors } from '@/constants/colors';
 import { Ionicons } from '@expo/vector-icons';
 import AntDesign from '@expo/vector-icons/AntDesign';
-import { styles } from '../../styles/welcome.styles';
+import { styles } from '../styles/welcome.styles';
 
 /*
 So this use the toast component from react-native-toast-notifications, create a
@@ -31,7 +31,7 @@ function WelcomeContent() {
     //? toast.show('Hello World');
     //? await new Promise(resolve => setTimeout(resolve, 1000));
     console.log('[WELCOME] Navigating to Login Screen');
-    router.push('/screens/login');
+    router.push('/login');
   };
 
   const handlePressRegister = async () => {
@@ -40,15 +40,7 @@ function WelcomeContent() {
     //? toast.show('Hello World');
     //? await new Promise(resolve => setTimeout(resolve, 1000));
     console.log('[WELCOME] Navigating to Register Screen');
-    router.push('/screens/register');
-  };
-  const handlePressHome = async () => {
-    //? COMMENTED OUT TOAST FOR NOW, TOAST WILL BE REINTRODUCED LATER
-    //? console.log('[WELCOME] Showing Toast Message');
-    //? toast.show('Hello World');
-    //? await new Promise(resolve => setTimeout(resolve, 1000));
-    console.log('[WELCOME] Navigating to Register Screen');
-    router.push('/screens/home');
+    router.push('/register');
   };
 
   return (
@@ -76,11 +68,6 @@ function WelcomeContent() {
             <View style={styles.buttonContent}>
               <Text style={styles.buttonText}>Sign Up</Text>
               <AntDesign name="caretright" size={20} color="black" />
-            </View>
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.button} onPress={handlePressHome}>
-            <View style={styles.buttonContent}>
-              <Text style={styles.buttonText}>Home</Text>
             </View>
           </TouchableOpacity>
         </View>

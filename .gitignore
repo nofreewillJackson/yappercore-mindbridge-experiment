@@ -36,7 +36,6 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
-
 # misc 
 app-example
 *.sh
@@ -51,8 +50,6 @@ android
 .logs
 *.gypi
 build
-
-
 
 # expo app(front end)
 expo-env.d.ts

@@ -8,7 +8,7 @@ import {
   TextInput,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { styles } from '../../styles/login-reg.styles';
+import { styles } from '../styles/login-reg.styles';
 
 export default function RegisterScreen() {
   const [name, setName] = useState('');
@@ -67,7 +67,7 @@ export default function RegisterScreen() {
           </TouchableOpacity>
           <View style={{ flexDirection: 'row', marginTop: 16 }}>
             <Text style={{ color: '#fff' }}> Already have a account </Text>
-            <TouchableOpacity onPress={() => router.push('/screens/login')}>
+            <TouchableOpacity onPress={() => router.push('/login')}>
               <Text style={{ color: '#ffd600', fontWeight: 'bold' }}>
                 Login
               </Text>

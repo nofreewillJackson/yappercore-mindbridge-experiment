@@ -9,3 +9,4 @@ coverage/
 android/
 ios/
 *.md
+*.txt
