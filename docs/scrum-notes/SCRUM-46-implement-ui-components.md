@@ -21,4 +21,4 @@ problem is the fact that the UI is too mature, UI components will get added as t
 - Add UI components as they're needed, this branch will most likely be worked
 on concurrently with other frontned branches such as `SCRUM-64-implement-home-screen` or `SCRUM-62-implement-Welcome-Screen`
 
-- [x] Implement Navigation Bar on Mobile 
+- [x] Implement Navigation Bar on Mobile
