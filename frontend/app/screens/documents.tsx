@@ -7,7 +7,7 @@ import Editor from '../components/Editor';
 export default function DocumentsScreen() {
   const [editorContent, setEditorContent] = useState('');
 
-  console.log('[DOCUMENTS] Rendering Documents Screen');
+  console.log('[DOCUMENTS] Rendering Documents Screen For mobile');
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['left', 'right']}>
       <View
