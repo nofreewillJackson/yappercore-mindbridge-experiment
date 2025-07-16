@@ -30,7 +30,8 @@ export default function DocumentsScreen() {
         {[...topDocs, { id: 'create', title: 'Create New Doc', content: '' }].map((doc, index) => (
           <TouchableOpacity
             key={doc.id}
-            onPress={() => doc.id === 'create' && createDummyDoc()}
+            onPress={() => doc.id === 'create' && createDummyDoc() 
+              && console.log('[DOCUMENT] Navigating to Document Screen for Web')}
             style={styles.topGridItem}
           >
             <Text style={styles.topGridTitle}>
