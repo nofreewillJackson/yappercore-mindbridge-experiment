@@ -2,7 +2,8 @@
   "name": "note-nino-monorepo",
   "private": true,
   "workspaces": [
-    "frontend"
+    "frontend",
+    "backend"
   ],
   "resolutions": {
     "on-headers": "^1.1.0"
