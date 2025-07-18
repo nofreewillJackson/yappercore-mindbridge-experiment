@@ -70,10 +70,9 @@ export default function SettingsScreen() {
 
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>('regular');
-  const [enableStartLiveTranscription, setEnableStartLiveTranscription] =
-    useState(false);
-  const [enableAutoPauseOnSilence, setEnableAutoPauseOnSilence] =
-    useState(false);
+  const [enableStartLiveTranscription, setEnableStartLiveTranscription] = useState(false);
+  const [enableAutoPauseOnSilence, setEnableAutoPauseOnSilence] = useState(false)
+  const [enableAutomaticSync, setEnableAutomaticSync] = useState(false);
 
   const handleThemeToggle = () => {
     setIsDarkMode(prev => !prev);
@@ -90,6 +89,14 @@ export default function SettingsScreen() {
     console.log(
       '[SETTINGS] Auto-pause on silence set to',
       !enableAutoPauseOnSilence
+    );
+  };
+
+  const handleAutomaticSyncToggle = () => {
+    setEnableAutomaticSync(prev => !prev);
+    console.log(
+      '[SETTINGS] Automatic sync set to',
+      !enableAutomaticSync
     );
   };
 
@@ -140,6 +147,13 @@ export default function SettingsScreen() {
               <Switch
                 value={enableStartLiveTranscription}
                 onValueChange={handleStartLiveTranscriptionToggle}
+              />
+            </View>
+            <View style={styles.row}>
+              <Text style={styles.label}>Sync documents automatically</Text>
+              <Switch
+                value={enableAutomaticSync}
+                onValueChange={handleAutomaticSyncToggle}
               />
             </View>
           </List.Accordion>
