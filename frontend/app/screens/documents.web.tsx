@@ -19,19 +19,25 @@ export default function DocumentsScreen() {
       title: `Untitled Document ${docCounter}`,
       content: '',
     };
-    setDocuments((prev) => [newDoc, ...prev]);
-    setDocCounter((prev) => prev + 1);
+    setDocuments(prev => [newDoc, ...prev]);
+    setDocCounter(prev => prev + 1);
   };
 
   const renderTopGrid = () => {
     const topDocs = documents.slice(0, 2);
     return (
       <View style={styles.topGridContainer}>
-        {[...topDocs, { id: 'create', title: 'Create New Doc', content: '' }].map((doc, index) => (
+        {[
+          ...topDocs,
+          { id: 'create', title: 'Create New Doc', content: '' },
+        ].map((doc, index) => (
           <TouchableOpacity
             key={doc.id}
-            onPress={() => doc.id === 'create' && createDummyDoc() 
-              && console.log('[DOCUMENT] Navigating to Document Screen for Web')}
+            onPress={() =>
+              doc.id === 'create' &&
+              createDummyDoc() &&
+              console.log('[DOCUMENT] Navigating to Document Screen for Web')
+            }
             style={styles.topGridItem}
           >
             <Text style={styles.topGridTitle}>
@@ -57,13 +63,15 @@ export default function DocumentsScreen() {
         <View style={styles.divider} />
         <FlatList
           data={documents}
-          keyExtractor={(item) => item.id}
+          keyExtractor={item => item.id}
           renderItem={renderDocumentItem}
           numColumns={5}
-          columnWrapperStyle={{ justifyContent: 'space-between', marginBottom: 10 }}
+          columnWrapperStyle={{
+            justifyContent: 'space-between',
+            marginBottom: 10,
+          }}
           key={'5-cols'} // 👈 static key matches the column count
         />
-
       </View>
     </SafeAreaView>
   );

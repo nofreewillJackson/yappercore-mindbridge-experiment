@@ -55,6 +55,15 @@ export default function Navibar() {
             ),
           }}
         />
+        <Tabs.Screen
+          name="profile"
+          options={{
+            title: 'Profile',
+            tabBarIcon: ({ color, size }) => (
+              <Ionicons name="person" size={size} color={color} />
+            ),
+          }}
+        />
       </Tabs>
     );
   }
@@ -159,6 +168,27 @@ export default function Navibar() {
               Settings
             </Text>
           </Link>
+          <Link
+            href="/screens/profile"
+            style={{
+              alignItems: 'center',
+              textDecorationLine: 'none',
+              padding: 8,
+              borderRadius: 8,
+            }}
+          >
+            <Ionicons name="person" size={24} color={colors.dark.primary} />
+            <Text
+              style={{
+                color: colors.dark.primary,
+                marginTop: 4,
+                fontSize: 24,
+                textAlign: 'center',
+              }}
+            >
+              Profile
+            </Text>
+          </Link>
 
           <Link
             href="../login"
@@ -196,6 +226,7 @@ export default function Navibar() {
           <Tabs.Screen name="home" />
           <Tabs.Screen name="documents" />
           <Tabs.Screen name="settings" />
+          <Tabs.Screen name="profile" />
         </Tabs>
       </View>
     </View>
