@@ -4,6 +4,9 @@
   "workspaces": [
     "frontend"
   ],
+  "resolutions": {
+    "on-headers": "^1.1.0"
+  },
   "scripts": {
     "lint": "yarn workspaces run lint",
     "type-check": "yarn workspaces run type-check",
@@ -11,7 +14,7 @@
     "audit": "yarn workspaces run audit",
     "android": "expo run:android",
     "ios": "expo run:ios",
-    "new:adr":   "./scripts/new-adr.sh",
+    "new:adr": "./scripts/new-adr.sh",
     "new:scrum": "./scripts/new-scrum-note.sh"
   },
   "version": "1.0.0",
