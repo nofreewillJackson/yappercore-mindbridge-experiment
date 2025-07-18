@@ -1,8 +1,14 @@
-import React, { useState } from 'react';
-import { Text, TouchableOpacity, View, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors } from '@/constants/colors';
-import { Switch, List } from 'react-native-paper';
+import React, { useState } from 'react';
+import {
+  Platform,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import { List, Switch } from 'react-native-paper';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const styles = StyleSheet.create({
   container: {
@@ -30,7 +36,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.light.error,
     padding: 10,
     borderRadius: 5,
-    width: '50%',
+    width: Platform.OS === 'web' ? '100%' : '90%',
     alignSelf: 'center',
   },
   deleteText: {
@@ -64,7 +70,10 @@ export default function SettingsScreen() {
 
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>('regular');
-  const [enableStartLiveTranscription, setEnableStartLiveTranscription] = useState(false);
+  const [enableStartLiveTranscription, setEnableStartLiveTranscription] =
+    useState(false);
+  const [enableAutoPauseOnSilence, setEnableAutoPauseOnSilence] =
+    useState(false);
 
   const handleThemeToggle = () => {
     setIsDarkMode(prev => !prev);
@@ -76,7 +85,13 @@ export default function SettingsScreen() {
       !enableStartLiveTranscription
     );
   };
-
+  const handleAutoPauseToggle = () => {
+    setEnableAutoPauseOnSilence(prev => !prev);
+    console.log(
+      '[SETTINGS] Auto-pause on silence set to',
+      !enableAutoPauseOnSilence
+    );
+  };
 
   return (
     <SafeAreaView style={styles.container} edges={['left', 'right']}>
@@ -97,15 +112,24 @@ export default function SettingsScreen() {
             })
           }
         >
-       <List.Accordion
-            title="Regular Settings"
+          <List.Accordion
+            title="Settings"
             id="regular"
             titleStyle={styles.headerText}
-
-            theme={{ colors: { background: isDarkMode ? colors.dark.primary : colors.light.primary } }}
-            style={{ backgroundColor: isDarkMode ? colors.dark.primary : colors.light.primary }}
-
+            theme={{
+              colors: {
+                background: isDarkMode
+                  ? colors.dark.primary
+                  : colors.light.primary,
+              },
+            }}
+            style={{
+              backgroundColor: isDarkMode
+                ? colors.dark.primary
+                : colors.light.primary,
+            }}
           >
+            {/* NORMAL SETTINGS */}
             <View style={styles.row}>
               <Text style={styles.label}>Dark Mode</Text>
               <Switch value={isDarkMode} onValueChange={handleThemeToggle} />
@@ -120,17 +144,30 @@ export default function SettingsScreen() {
             </View>
           </List.Accordion>
 
-    <List.Accordion
+          <List.Accordion
             title="Advanced Settings"
             id="advanced"
             titleStyle={styles.headerText}
-
-            theme={{ colors: { background: isDarkMode ? colors.dark.primary : colors.light.primary } }}
-            style={{ backgroundColor: isDarkMode ? colors.dark.primary : colors.light.primary }}
+            theme={{
+              colors: {
+                background: isDarkMode
+                  ? colors.dark.primary
+                  : colors.light.primary,
+              },
+            }}
+            style={{
+              backgroundColor: isDarkMode
+                ? colors.dark.primary
+                : colors.light.primary,
+            }}
           >
-            {/* put your advanced controls here */}
+            {/* ADVANCED SETTINGS */}
             <View style={styles.row}>
-              <Text style={styles.label}>Placeholder</Text>
+              <Text style={styles.label}>Pause Transcription on Silence</Text>
+              <Switch
+                value={enableAutoPauseOnSilence}
+                onValueChange={handleAutoPauseToggle}
+              />
             </View>
           </List.Accordion>
         </List.AccordionGroup>
