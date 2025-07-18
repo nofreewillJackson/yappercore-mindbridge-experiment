@@ -39,6 +39,7 @@ yarn-error.*
 # misc 
 app-example
 *.sh
+
 # except for scripts folder
 !scripts/*.sh 
 *.log
