@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Text, /*TouchableOpacity*/ View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors } from '@/constants/colors';
 import { Switch } from 'react-native-paper';
@@ -43,6 +43,26 @@ export default function SettingsScreen() {
             onValueChange={handleThemeToggle}
           />
         </View>
+         <TouchableOpacity
+          style={{
+            marginTop: 20,
+            backgroundColor: colors.light.error,
+            padding: 10,
+            borderRadius: 5,
+            width: '50%',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexDirection: 'row',
+          }}
+          onPress={() => {
+            console.log('[SETTINGS] USER WANTS TO DELETE THEIR ACCOUNT');
+            //router.push('/login');
+            console.warn('Delete account functionality not implemented yet');
+          }}
+        >
+          
+          <Text>Delete Account</Text>
+        </TouchableOpacity>
       </View>
     </SafeAreaView>
   );
