@@ -55,7 +55,7 @@ export default function ProfileScreen() {
         <TouchableOpacity
           style={{
             marginTop: 20,
-            backgroundColor: '#7f1d1d',
+            backgroundColor: colors.light.error,
             padding: 10,
             borderRadius: 5,
             width: '50%',
