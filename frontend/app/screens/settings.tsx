@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import { List, Switch } from 'react-native-paper';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import Slider from '@react-native-community/slider';
 
 const styles = StyleSheet.create({
   container: {
@@ -68,15 +69,29 @@ const styles = StyleSheet.create({
 export default function SettingsScreen() {
   console.log('[SETTINGS] Rendering Settings Screen');
 
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isLightMode, setIsLightMode] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>('regular');
-  const [enableStartLiveTranscription, setEnableStartLiveTranscription] = useState(false);
-  const [enableAutoPauseOnSilence, setEnableAutoPauseOnSilence] = useState(false)
+  const [enableStartLiveTranscription, setEnableStartLiveTranscription] =
+    useState(false);
+  const [enableAutoPauseOnSilence, setEnableAutoPauseOnSilence] =
+    useState(false);
   const [enableAutomaticSync, setEnableAutomaticSync] = useState(false);
+  const [confidenceHighlightThreshold, setConfidenceHighlightThreshold] =
+    useState(0.5);
 
+  /**
+   * Toggles the application theme between light and dark modes.
+   * Updates the `isLightMode` state.
+   */
   const handleThemeToggle = () => {
-    setIsDarkMode(prev => !prev);
+    // `prev => !prev` inverts that value—if it was `true`, it becomes `false`,
+    // and vice versa.
+    setIsLightMode(prev => !prev);
   };
+  /**
+   * Toggles the auto-start live transcription feature.
+   * Updates the `enableStartLiveTranscription` state and logs the new value.
+   */
   const handleStartLiveTranscriptionToggle = () => {
     setEnableStartLiveTranscription(prev => !prev);
     console.log(
@@ -84,6 +99,10 @@ export default function SettingsScreen() {
       !enableStartLiveTranscription
     );
   };
+  /**
+   * Toggles the automatic pause-on-silence behavior for live transcription.
+   * Updates the `enableAutoPauseOnSilence` state and logs the new value.
+   */
   const handleAutoPauseToggle = () => {
     setEnableAutoPauseOnSilence(prev => !prev);
     console.log(
@@ -92,11 +111,25 @@ export default function SettingsScreen() {
     );
   };
 
+  /**
+   * Toggles automatic document synchronization.
+   * Updates the `enableAutomaticSync` state and logs the new value.
+   */
   const handleAutomaticSyncToggle = () => {
     setEnableAutomaticSync(prev => !prev);
+    console.log('[SETTINGS] Automatic sync set to', !enableAutomaticSync);
+  };
+
+  /**
+   * Modify the confidence highlight threshold for live transcription.
+   * This function updates the threshold value used to highlight words based on their confidence score.
+   * Updates the `confidenceHighlightThreshold` state and logs the new value.
+   */
+  const handleConfidenceHighlightThresholdChange = (value: number) => {
+    setConfidenceHighlightThreshold(value);
     console.log(
-      '[SETTINGS] Automatic sync set to',
-      !enableAutomaticSync
+      '[SETTINGS] Confidence highlight threshold set to',
+      value.toString().slice(0, 4)
     );
   };
 
@@ -105,7 +138,7 @@ export default function SettingsScreen() {
       <View
         style={{
           flex: 1,
-          backgroundColor: isDarkMode
+          backgroundColor: isLightMode
             ? colors.dark.primary
             : colors.light.primary,
         }}
@@ -125,13 +158,13 @@ export default function SettingsScreen() {
             titleStyle={styles.headerText}
             theme={{
               colors: {
-                background: isDarkMode
+                background: isLightMode
                   ? colors.dark.primary
                   : colors.light.primary,
               },
             }}
             style={{
-              backgroundColor: isDarkMode
+              backgroundColor: isLightMode
                 ? colors.dark.primary
                 : colors.light.primary,
             }}
@@ -139,7 +172,7 @@ export default function SettingsScreen() {
             {/* NORMAL SETTINGS */}
             <View style={styles.row}>
               <Text style={styles.label}>Dark Mode</Text>
-              <Switch value={isDarkMode} onValueChange={handleThemeToggle} />
+              <Switch value={isLightMode} onValueChange={handleThemeToggle} />
             </View>
 
             <View style={styles.row}>
@@ -156,21 +189,49 @@ export default function SettingsScreen() {
                 onValueChange={handleAutomaticSyncToggle}
               />
             </View>
+            <View style={styles.row}>
+              <Text style={styles.label}>
+                Confidence Highlight Threshold:{' '}
+                {confidenceHighlightThreshold.toString().slice(0, 4)}
+              </Text>
+              <Slider
+                value={confidenceHighlightThreshold}
+                onValueChange={handleConfidenceHighlightThresholdChange}
+                minimumValue={0}
+                maximumValue={1}
+                step={0.1}
+                minimumTrackTintColor={
+                  isLightMode
+                    ? colors.dark.electricBlue
+                    : colors.light.vibrantAccent
+                }
+                maximumTrackTintColor={
+                  isLightMode
+                    ? colors.dark.lightSurface
+                    : colors.light.lightSurface
+                }
+                thumbTintColor={
+                  isLightMode
+                    ? colors.dark.electricBlue
+                    : colors.light.vibrantAccent
+                }
+                style={{ flex: 1, marginLeft: 10, marginRight: 10, height: 40 }}
+              />
+            </View>
           </List.Accordion>
-
           <List.Accordion
             title="Advanced Settings"
             id="advanced"
             titleStyle={styles.headerText}
             theme={{
               colors: {
-                background: isDarkMode
+                background: isLightMode
                   ? colors.dark.primary
                   : colors.light.primary,
               },
             }}
             style={{
-              backgroundColor: isDarkMode
+              backgroundColor: isLightMode
                 ? colors.dark.primary
                 : colors.light.primary,
             }}
@@ -185,7 +246,6 @@ export default function SettingsScreen() {
             </View>
           </List.Accordion>
         </List.AccordionGroup>
-
         <TouchableOpacity
           style={styles.deleteButton}
           onPress={() => {
