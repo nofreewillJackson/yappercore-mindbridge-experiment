@@ -22,8 +22,8 @@ Implement a basic settings screen for the appilication
 <!--INSERT IMAGE IF FINAL WIREFRAME OF SETTINGS.TSX (WEB)-->
 <!--Final Wireframe for settings on web-->
 
-- <span style="color: #b91c1c; font-weight: bold">Discuss with @nofreewillJackson, @YahfoufiJosef, and @A-J21 what kind of options should be provided to the user</span>
-- <span style="color: #b91c1c; font-weight: bold">Talk with @EathenW and @JoshuaEgwa to see if there are any intersection with this any database code tasks</span>
+- <span style="color: #37B5F2; font-weight: bold">Discuss with @nofreewillJackson, @YahfoufiJosef, and @A-J21 what kind of options should be provided to the user</span>
+- <span style="color: #37B5F2; font-weight: bold">Talk with @EathenW and @JoshuaEgwa to see if there are any intersection with this any database code tasks</span>
 
 ## ✅ Learnings & Next Steps
 ### Learnings
