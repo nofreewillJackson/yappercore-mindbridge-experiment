@@ -11,7 +11,7 @@ export default function ProfileScreen() {
   const user = {
     name: 'John Doe',
     email: 'john.doe@example.com',
-    avatarUrl: 'https://via.placeholder.com/100',
+    avatarUrl: 'https://placehold.co/100x100',
   };
 
   return (
@@ -26,13 +26,8 @@ export default function ProfileScreen() {
       >
         {/* Avatar */}
         <Image
-          source={{ uri: user.avatarUrl }}
-          style={{
-            width: 100,
-            height: 100,
-            borderRadius: 50,
-            marginBottom: 20,
-          }}
+          source={{ uri: 'https://placehold.co/150x150' }}
+          style={{ width: 150, height: 150, backgroundColor: 'gray' }}
         />
 
         {/* Name */}
