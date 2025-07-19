@@ -2,6 +2,7 @@ import { Stack } from 'expo-router';
 import React from 'react';
 import { colors } from '@/constants/colors';
 import { Platform } from 'react-native';
+import { Provider as PaperProvider } from 'react-native-paper';
 /**
  * The `_layout.tsx` file defines the navigation layout and structure for all routes
  * at its directory level and below. In an Expo Router project, it acts like a wrapper
@@ -19,6 +20,7 @@ import { Platform } from 'react-native';
 
 export default function RootLayout() {
   return (
+    <PaperProvider>
     <Stack initialRouteName="index" screenOptions={{ headerShown: false }}>
       {/* public / auth */}
       <Stack.Screen name="index" />
@@ -43,5 +45,6 @@ export default function RootLayout() {
         }
       />
     </Stack>
+    </PaperProvider>
   );
 }

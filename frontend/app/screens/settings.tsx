@@ -7,7 +7,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { List, Switch } from 'react-native-paper';
+import { Button, List, Switch, Dialog, Portal } from 'react-native-paper';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Slider from '@react-native-community/slider';
 
@@ -44,6 +44,10 @@ const styles = StyleSheet.create({
     color: colors.light.lightSurface,
     textAlign: 'center',
   },
+  bodyText: {
+    color: colors.light.lightSurface,
+    fontSize: 16,
+  },
 });
 
 /**
@@ -79,6 +83,9 @@ export default function SettingsScreen() {
   const [confidenceHighlightThreshold, setConfidenceHighlightThreshold] =
     useState(0.5);
 
+  const [dialogVisible, setDialogVisible] = useState(false);
+  const showDialog = () => setDialogVisible(true);
+  const hideDialog = () => setDialogVisible(false);
   /**
    * Toggles the application theme between light and dark modes.
    * Updates the `isLightMode` state.
@@ -246,13 +253,53 @@ export default function SettingsScreen() {
             </View>
           </List.Accordion>
         </List.AccordionGroup>
-        <TouchableOpacity
-          style={styles.deleteButton}
-          onPress={() => {
-            console.log('[SETTINGS] USER WANTS TO DELETE THEIR ACCOUNT');
-            console.warn('Delete account functionality not implemented yet');
-          }}
-        >
+        <Portal>
+          <Dialog
+            visible={dialogVisible}
+            onDismiss={hideDialog}
+            style={{
+              backgroundColor: isLightMode
+                ? colors.dark.primary
+                : colors.light.primary,
+            }}
+          >
+            <Dialog.Title style={[styles.headerText, { color: colors.dark.error }]}>
+              Confirm Deletion
+            </Dialog.Title>
+            <Dialog.Content
+              style={{
+                paddingBottom: 20,
+                backgroundColor: isLightMode
+                  ? colors.dark.primary
+                  : colors.light.primary,
+              }}
+            >
+              <Text style={[styles.bodyText, { color: colors.dark.error }]}>
+                Are you sure you want to delete your account? This action cannot
+                be undone.
+              </Text>
+            </Dialog.Content>
+            <Dialog.Actions>
+              <Button style={{ backgroundColor: isLightMode ? colors.light.secondary : colors.dark.secondary, width: '50%' }} onPress={hideDialog}> <Text style={[styles.bodyText, { color: colors.dark.lightSurface }]}>
+                Cancel
+              </Text></Button>
+              <Button style={{ backgroundColor: isLightMode ? colors.light.secondary : colors.dark.secondary, width: '50%' }}
+                onPress={() => {
+                  hideDialog();
+                  console.warn(
+                    'Delete account functionality not implemented yet'
+                  );
+                  // TODO: Call delete account logic here
+                }}
+              >
+                 <Text style={[styles.bodyText, { color: colors.dark.error }]}>
+                Delete
+              </Text>
+              </Button>
+            </Dialog.Actions>
+          </Dialog>
+        </Portal>
+        <TouchableOpacity style={styles.deleteButton} onPress={showDialog}>
           <Text style={styles.deleteText}>Delete Account</Text>
         </TouchableOpacity>
       </View>
