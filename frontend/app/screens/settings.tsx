@@ -7,7 +7,15 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { Button, List, Switch, Dialog, Portal } from 'react-native-paper';
+import {
+  Button,
+  List,
+  Switch,
+  Dialog,
+  Portal,
+  TextInput,
+  HelperText,
+} from 'react-native-paper';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Slider from '@react-native-community/slider';
 
@@ -72,6 +80,7 @@ const styles = StyleSheet.create({
  */
 export default function SettingsScreen() {
   console.log('[SETTINGS] Rendering Settings Screen');
+  const username = 'User'; //? Placeholder for username, replace with actual user data retrieval logic, @EathenW, @JoshuaEgwa, @A-J21
 
   const [isLightMode, setIsLightMode] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>('regular');
@@ -86,6 +95,9 @@ export default function SettingsScreen() {
   const [dialogVisible, setDialogVisible] = useState(false);
   const showDialog = () => setDialogVisible(true);
   const hideDialog = () => setDialogVisible(false);
+
+  const [currentUsernameInputText, setCurrentUsernameInputText] =
+    React.useState('');
   /**
    * Toggles the application theme between light and dark modes.
    * Updates the `isLightMode` state.
@@ -263,7 +275,9 @@ export default function SettingsScreen() {
                 : colors.light.primary,
             }}
           >
-            <Dialog.Title style={[styles.headerText, { color: colors.dark.error }]}>
+            <Dialog.Title
+              style={[styles.headerText, { color: colors.dark.error }]}
+            >
               Confirm Deletion
             </Dialog.Title>
             <Dialog.Content
@@ -274,27 +288,69 @@ export default function SettingsScreen() {
                   : colors.light.primary,
               }}
             >
-              <Text style={[styles.bodyText, { color: colors.dark.error }]}>
+              <Text
+                style={[
+                  styles.bodyText,
+                  { color: colors.dark.error, marginBottom: 16 },
+                ]}
+              >
                 Are you sure you want to delete your account? This action cannot
                 be undone.
               </Text>
+              <TextInput
+                label="Type your username to confirm"
+                value={currentUsernameInputText}
+                onChangeText={text => setCurrentUsernameInputText(text)}
+              />
+              <HelperText
+                type={currentUsernameInputText === username ? 'info' : 'error'}
+                style={{
+                  color:
+                    currentUsernameInputText === username ? 'green' : 'red',
+                }}
+              >
+                {currentUsernameInputText === username
+                  ? 'User matches input'
+                  : 'Input does not match username'}
+              </HelperText>
             </Dialog.Content>
             <Dialog.Actions>
-              <Button style={{ backgroundColor: isLightMode ? colors.light.secondary : colors.dark.secondary, width: '50%' }} onPress={hideDialog}> <Text style={[styles.bodyText, { color: colors.dark.lightSurface }]}>
-                Cancel
-              </Text></Button>
-              <Button style={{ backgroundColor: isLightMode ? colors.light.secondary : colors.dark.secondary, width: '50%' }}
+              <Button
+                style={{
+                  backgroundColor: isLightMode ? '#18181b' : '#27272a',
+                  width: '50%',
+                }}
+                onPress={hideDialog}
+              >
+                <Text
+                  style={[styles.bodyText, { color: colors.dark.lightSurface }]}
+                >
+                  Cancel
+                </Text>
+              </Button>
+              <Button
+                disabled={currentUsernameInputText !== username}
+                style={{
+                  backgroundColor:
+                    currentUsernameInputText !== username
+                      ? '#777' // grayed out when disabled
+                      : isLightMode
+                        ? '#18181b'
+                        : '#27272a',
+                  width: '50%',
+                  opacity: currentUsernameInputText !== username ? 0.5 : 1,
+                }}
                 onPress={() => {
                   hideDialog();
                   console.warn(
                     'Delete account functionality not implemented yet'
                   );
-                  // TODO: Call delete account logic here
+                  // TODO: Call delete account logic here (@EathenW, @JoshuaEgwa)
                 }}
               >
-                 <Text style={[styles.bodyText, { color: colors.dark.error }]}>
-                Delete
-              </Text>
+                <Text style={[styles.bodyText, { color: colors.dark.error }]}>
+                  Delete
+                </Text>
               </Button>
             </Dialog.Actions>
           </Dialog>
