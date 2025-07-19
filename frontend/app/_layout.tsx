@@ -21,30 +21,30 @@ import { Provider as PaperProvider } from 'react-native-paper';
 export default function RootLayout() {
   return (
     <PaperProvider>
-    <Stack initialRouteName="index" screenOptions={{ headerShown: false }}>
-      {/* public / auth */}
-      <Stack.Screen name="index" />
-      <Stack.Screen name="welcome" />
-      <Stack.Screen name="login" />
-      <Stack.Screen name="register" />
+      <Stack initialRouteName="index" screenOptions={{ headerShown: false }}>
+        {/* public / auth */}
+        <Stack.Screen name="index" />
+        <Stack.Screen name="welcome" />
+        <Stack.Screen name="login" />
+        <Stack.Screen name="register" />
 
-      <Stack.Screen
-        name="screens"
-        options={
-          Platform.OS !== 'web'
-            ? {
-                headerShown: true,
-                gestureEnabled: true,
-                statusBarHidden: false,
-                headerBackVisible: false,
-                headerBackTitle: '',
-                headerTitle: '',
-                headerStyle: { backgroundColor: colors.light.primary },
-              }
-            : {}
-        }
-      />
-    </Stack>
+        <Stack.Screen
+          name="screens"
+          options={
+            Platform.OS !== 'web'
+              ? {
+                  headerShown: true,
+                  gestureEnabled: true,
+                  statusBarHidden: false,
+                  headerBackVisible: false,
+                  headerBackTitle: '',
+                  headerTitle: '',
+                  headerStyle: { backgroundColor: colors.light.primary },
+                }
+              : {}
+          }
+        />
+      </Stack>
     </PaperProvider>
   );
 }
