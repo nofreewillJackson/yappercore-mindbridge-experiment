@@ -27,8 +27,8 @@ Implement a basic settings screen for the appilication
 - [x] toggle for loading the app on live-transcription screen
 - [x] toggle for syncing documents automatically
 - [x] slider for confidence score highlight threshold
-- [ ] implement a dropdown menu for selecting default primary transcription langauge
-- [ ] implement a dropdown menu for selecting default secondary transcription langauge
+- [x] implement a dropdown menu for selecting default primary transcription langauge
+- [x] implement a dropdown menu for selecting default secondary transcription langauge
 - [x] implement a section for advanced settings
 - [x] implement toggle for pause auto-pause during transcribing
 - [x] implement a dialog/modal for confirm account deletion

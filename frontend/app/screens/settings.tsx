@@ -18,6 +18,7 @@ import {
 } from 'react-native-paper';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Slider from '@react-native-community/slider';
+import { Dropdown } from 'react-native-paper-dropdown';
 
 const styles = StyleSheet.create({
   container: {
@@ -70,11 +71,7 @@ const styles = StyleSheet.create({
  * - A "Delete Account" button (stubbed with a console warning).
  *
  * Internals:
- * - Uses useState hooks to manage `isDarkMode`, `expandedId`, and `enableStartLiveTranscription`.
- *
- * @remarks
- * // Right here: handleThemeToggle and handleStartLiveTranscriptionToggle invert their respective boolean states
- * // and log the new value to the console, causing the UI and color scheme to update.
+ * - Uses useState hooks to manage `isDarkMode`, `expandedId`, `enableStartLiveTranscription`, etc.
  *
  * @returns A JSX element representing the settings screen.
  */
@@ -98,6 +95,15 @@ export default function SettingsScreen() {
 
   const [currentUsernameInputText, setCurrentUsernameInputText] =
     React.useState('');
+
+  const [language, setLanguage] = useState('');
+  const [secondaryLanguage, setSecondaryLanguage] = useState('');
+  const languageList = [
+    { label: 'English', value: 'en' },
+    { label: 'Spanish', value: 'es' },
+    { label: 'French', value: 'fr' },
+    // etc.
+  ];
   /**
    * Toggles the application theme between light and dark modes.
    * Updates the `isLightMode` state.
@@ -152,6 +158,22 @@ export default function SettingsScreen() {
     );
   };
 
+  /**
+   * Handles the selection of a language from the dropdown.
+   * Updates the `language` state with the selected language value.
+   */
+  const handleLanguageSelect = (value?: string) => {
+    if (value !== undefined) {
+      setLanguage(value);
+      console.log('[SETTINGS] Selected language:', value);
+    }
+  };
+  const handleSecondaryLanguageSelect = (value?: string) => {
+    if (value !== undefined) {
+      setSecondaryLanguage(value);
+      console.log('[SETTINGS] Selected language:', value);
+    }
+  };
   return (
     <SafeAreaView style={styles.container} edges={['left', 'right']}>
       <View
@@ -208,6 +230,31 @@ export default function SettingsScreen() {
                 onValueChange={handleAutomaticSyncToggle}
               />
             </View>
+            <View style={styles.row}>
+              <Text style={styles.label}>
+                Default Primary Transcription Language
+              </Text>
+              <Dropdown
+                label="Transcription Language"
+                placeholder="Select Language"
+                options={languageList}
+                value={language}
+                onSelect={handleLanguageSelect}
+              />
+            </View>
+            <View style={styles.row}>
+              <Text style={styles.label}>
+                Default Secondary Transcription Language
+              </Text>
+              <Dropdown
+                label="Secondary Transcription Language"
+                placeholder="Select Language"
+                options={languageList}
+                value={secondaryLanguage}
+                onSelect={handleSecondaryLanguageSelect}
+              />
+            </View>
+
             <View style={styles.row}>
               <Text style={styles.label}>
                 Confidence Highlight Threshold:{' '}
