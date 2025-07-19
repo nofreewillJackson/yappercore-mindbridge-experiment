@@ -10,7 +10,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors } from '@/constants/colors';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { Divider } from 'react-native-paper';
+import { Divider, Menu, Button } from 'react-native-paper';
+import React, { useState } from 'react';
 
 const styles = StyleSheet.create({
   container: {
@@ -29,11 +30,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 12,
-    paddingHorizontal: 16,
     backgroundColor: 'transparent',
+    width: '90%',
   },
   label: {
-    //TODO MAKE THE LABEL AND THE HEADER TEXT HAVE SAME LEFT MARGIN CHARACTERISTICS WITH THE ERROR BUTTON AND DIVIDER
     color: colors.light.lightSurface,
     fontSize: 16,
     flex: 1,
@@ -61,6 +61,25 @@ const styles = StyleSheet.create({
     width: Platform.OS === 'web' ? '100%' : '90%',
     alignSelf: 'center',
   },
+  menuButton: {
+    borderColor: colors.light.vibrantAccent,
+    borderWidth: 1,
+    borderRadius: 6,
+    backgroundColor: 'transparent',
+    width: '100%',
+    alignSelf: 'center',
+  },
+
+  menuButtonContent: {
+    justifyContent: 'space-between',
+    height: 45,
+  },
+
+  menuButtonLabel: {
+    color: colors.light.lightSurface,
+    fontSize: 16,
+    textAlign: 'left',
+  },
 });
 
 export default function ProfileScreen() {
@@ -71,6 +90,27 @@ export default function ProfileScreen() {
     name: 'John Doe',
     email: 'john.doe@example.com',
     avatarUrl: 'https://placehold.co/100x100',
+  };
+  const [appLanguage, setAppLanguage] = useState('English');
+  const [visible, setVisible] = useState(false);
+  const languageList = [
+    { label: 'English', value: 'en' },
+    { label: 'Spanish', value: 'es' },
+    { label: 'French', value: 'fr' },
+    // etc.
+  ];
+  const selectedLanguage = languageList.find(
+    lang => lang.value === appLanguage
+  );
+
+  const displayLanguageLabel = selectedLanguage
+    ? selectedLanguage.label
+    : appLanguage;
+  const handleLanguageSelect = (value?: string) => {
+    if (value !== undefined) {
+      setAppLanguage(value);
+      console.log('[SETTINGS] Selected language:', value);
+    }
   };
 
   return (
@@ -107,6 +147,32 @@ export default function ProfileScreen() {
           <Text style={styles.label}>Language</Text>
           <Text style={styles.bodyText}>
             {/* MAKE SURE TO EDIT THIS LATER, ADD A DROPDOWN SELCTION MENU user.language*/}
+            <Menu
+              visible={visible}
+              onDismiss={() => setVisible(false)}
+              anchor={
+                <Button
+                  mode="outlined"
+                  onPress={() => setVisible(true)}
+                  style={styles.menuButton}
+                  contentStyle={styles.menuButtonContent}
+                  labelStyle={styles.menuButtonLabel}
+                >
+                  {displayLanguageLabel}
+                </Button>
+              }
+            >
+              {languageList.map(lang => (
+                <Menu.Item
+                  key={lang.value}
+                  onPress={() => {
+                    handleLanguageSelect(lang.value);
+                    setVisible(false);
+                  }}
+                  title={lang.label}
+                />
+              ))}
+            </Menu>
           </Text>
         </View>
         <Divider style={styles.divider} />
