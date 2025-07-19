@@ -5,7 +5,6 @@ import { whisperTranscriber } from '../adapters/ai/whisperTranscriber.adapter.js
 import { localFsAudioStore } from '../adapters/ai/storage/localFsAudioStore.adapter.js';
 // ^^ create the adapters(low lvl dep)
 
-
 // create use case , inject adapters
 const transcribeUseCase = makeTranscribeAudio({
   stt: whisperTranscriber,
@@ -19,7 +18,5 @@ const transcribeController = makeTranscribeController(transcribeUseCase);
 export const transcriptionRouter = buildTranscriptionRouter({
   transcribeController,
 });
-
-
 
 // used by main.ts

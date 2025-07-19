@@ -10,7 +10,6 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use(transcriptionRouter);
 
-export { app }; 
-
+export { app };
 
 // this is to import app obj without actually starting server for QOL/testing purposes

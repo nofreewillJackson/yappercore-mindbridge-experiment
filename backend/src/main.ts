@@ -1,6 +1,5 @@
-import 'dotenv/config'; 
+import 'dotenv/config';
 import { app } from './app.js';
-
 
 const port = parseInt(process.env['PORT'] || '3000', 10);
 /*
@@ -12,8 +11,6 @@ This is completely unnecessary and is for learning.
 app.listen(port, () => {
   console.log(`🚀 Server is listening at http://localhost:${port}`);
 });
-
-
 
 /*
 const port = process.env.PORT || 3000;
