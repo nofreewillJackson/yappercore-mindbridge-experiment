@@ -1,8 +1,54 @@
-import { Text, TouchableOpacity, View, Image } from 'react-native';
+import {
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+  Image,
+  Platform,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors } from '@/constants/colors';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  headerText: {
+    color: colors.light.lightSurface,
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    backgroundColor: 'transparent',
+  },
+  label: {
+    color: colors.light.lightSurface,
+    fontSize: 16,
+    flex: 1,
+  },
+  deleteButton: {
+    marginTop: 20,
+    backgroundColor: colors.light.error,
+    padding: 10,
+    borderRadius: 5,
+    width: Platform.OS === 'web' ? '100%' : '90%',
+    alignSelf: 'center',
+  },
+  deleteText: {
+    color: colors.light.lightSurface,
+    textAlign: 'center',
+  },
+  bodyText: {
+    color: colors.light.lightSurface,
+    fontSize: 16,
+  },
+});
 
 export default function ProfileScreen() {
   console.log('[PROFILE] Rendering Profile Screen');
@@ -47,13 +93,52 @@ export default function ProfileScreen() {
           {user.email}
         </Text>
 
+        <Text
+          style={[
+            styles.headerText,
+            {
+              textAlign: 'left',
+              alignSelf: 'stretch',
+              marginLeft: 20,
+              marginTop: 20,
+            },
+          ]}
+        >
+          Account
+        </Text>
+        <Text
+          style={[
+            styles.headerText,
+            {
+              textAlign: 'left',
+              alignSelf: 'stretch',
+              marginLeft: 20,
+              marginTop: 20,
+            },
+          ]}
+        >
+          Preferences
+        </Text>
+        <Text
+          style={[
+            styles.headerText,
+            {
+              textAlign: 'left',
+              alignSelf: 'stretch',
+              marginLeft: 20,
+              marginTop: 20,
+            },
+          ]}
+        >
+          Support
+        </Text>
         <TouchableOpacity
           style={{
             marginTop: 20,
             backgroundColor: colors.light.error,
             padding: 10,
             borderRadius: 5,
-            width: '50%',
+            width: '90%',
             alignItems: 'center',
             justifyContent: 'center',
             flexDirection: 'row',
