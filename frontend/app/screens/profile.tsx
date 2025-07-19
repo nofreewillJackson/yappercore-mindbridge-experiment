@@ -10,6 +10,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors } from '@/constants/colors';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { Divider } from 'react-native-paper';
 
 const styles = StyleSheet.create({
   container: {
@@ -19,6 +20,10 @@ const styles = StyleSheet.create({
     color: colors.light.lightSurface,
     fontSize: 18,
     fontWeight: 'bold',
+    textAlign: 'left',
+    alignSelf: 'stretch',
+    marginLeft: 20,
+    marginTop: 20,
   },
   row: {
     flexDirection: 'row',
@@ -28,6 +33,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
   label: {
+    //TODO MAKE THE LABEL AND THE HEADER TEXT HAVE SAME LEFT MARGIN CHARACTERISTICS WITH THE ERROR BUTTON AND DIVIDER
     color: colors.light.lightSurface,
     fontSize: 16,
     flex: 1,
@@ -47,6 +53,13 @@ const styles = StyleSheet.create({
   bodyText: {
     color: colors.light.lightSurface,
     fontSize: 16,
+  },
+  divider: {
+    backgroundColor: colors.light.secondary,
+    marginVertical: 10,
+    height: 1,
+    width: Platform.OS === 'web' ? '100%' : '90%',
+    alignSelf: 'center',
   },
 });
 
@@ -70,68 +83,41 @@ export default function ProfileScreen() {
           paddingTop: 40,
         }}
       >
-        {/* Avatar */}
+        {/* Avatar ICON */}
         <Image
-          source={{ uri: 'https://placehold.co/150x150' }}
+          source={{ uri: user.avatarUrl }}
           style={{ width: 150, height: 150, backgroundColor: 'gray' }}
         />
-
-        {/* Name */}
-        <Text
-          style={{
-            fontSize: 22,
-            fontWeight: '600',
-            color: colors.light.lightSurface,
-            marginBottom: 8,
-          }}
-        >
-          {user.name}
-        </Text>
-
-        {/* Email */}
-        <Text style={{ fontSize: 16, color: colors.light.lightSurface }}>
-          {user.email}
-        </Text>
-
-        <Text
-          style={[
-            styles.headerText,
-            {
-              textAlign: 'left',
-              alignSelf: 'stretch',
-              marginLeft: 20,
-              marginTop: 20,
-            },
-          ]}
-        >
-          Account
-        </Text>
-        <Text
-          style={[
-            styles.headerText,
-            {
-              textAlign: 'left',
-              alignSelf: 'stretch',
-              marginLeft: 20,
-              marginTop: 20,
-            },
-          ]}
-        >
-          Preferences
-        </Text>
-        <Text
-          style={[
-            styles.headerText,
-            {
-              textAlign: 'left',
-              alignSelf: 'stretch',
-              marginLeft: 20,
-              marginTop: 20,
-            },
-          ]}
-        >
-          Support
-        </Text>
+        <Divider style={styles.divider} />
+        <Text style={styles.headerText}>Profile Information</Text>
+        <View style={styles.row}>
+          {/* Name */}
+          <Text style={styles.label}>Name</Text>
+          <Text style={styles.bodyText}>{user.name}</Text>
+        </View>
+        <View style={styles.row}>
+          {/* Email */}
+          <Text style={styles.label}>Email</Text>
+          <Text style={styles.bodyText}>{user.email}</Text>
+        </View>
+        <Divider style={styles.divider} />
+        <Text style={styles.headerText}>Preferences</Text>
+        <View style={styles.row}>
+          {/* Language */}
+          <Text style={styles.label}>Language</Text>
+          <Text style={styles.bodyText}>
+            {/* MAKE SURE TO EDIT THIS LATER, ADD A DROPDOWN SELCTION MENU user.language*/}
+          </Text>
+        </View>
+        <Divider style={styles.divider} />
+        <Text style={styles.headerText}>Support</Text>
+        <View style={styles.row}>
+          {/* PLACEHOLDER FOR FEEDBACK */}
+          <Text style={styles.label}>Feedback</Text>
+          <Text style={styles.bodyText}>
+            {/* MAKE SURE TO EDIT THIS LATER user.feedback*/}
+          </Text>
+        </View>
         <TouchableOpacity
           style={{
             marginTop: 20,
