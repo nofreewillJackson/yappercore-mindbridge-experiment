@@ -115,11 +115,11 @@ nor does it mean full test coverage, or a flawless end to end flow, or even prop
 It simply means, and I'll describe it below as the **litmus test for PR acceptance**:
 
 #### Litmus test for PR acceptance:
-[ ] Builds cleanly 
-[ ] The server boots successfully without crashing.
-[ ] The API endpoints must be reachable
-[ ] **You give backend EXACTLY WHAT IT EXPECTS and it PRODUCES THE CORRECT RESULT(meaning a disagreement on contract expectation is not relevant in this PR)**
-[ ] (Personal opinion) Must handle errors gracefully
+- [] Builds cleanly 
+- [] The server boots successfully without crashing.
+- [] The API endpoints must be reachable
+- [] **You give backend EXACTLY WHAT IT EXPECTS and it PRODUCES THE CORRECT RESULT(meaning a disagreement on contract expectation is not relevant in this PR)**
+- [] (Personal opinion) Must handle errors gracefully
 
 
 Therefore, a response to a vague problem of "unblock the team", is just to provide a stable black box that other teammates rely on. They send audio file, send them back a transcript. This PR will cover the accomplishment of the `wiring` without mocking anything.
