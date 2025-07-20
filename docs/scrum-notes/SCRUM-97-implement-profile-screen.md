@@ -39,7 +39,7 @@
 - [x] Add a "Support" section with a placeholder for feedback option
 - [x] Add a red log out button for user sign out
 - [x] Connect the Profile screen to the bottom navigation bar for easy access
-- [ ] Dialogue box for feedback & corrosponding stub function
+- [x] Dialogue box for feedback & corrosponding stub function
 
 ### Next Steps (post PR)
 

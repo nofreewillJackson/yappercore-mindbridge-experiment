@@ -1,17 +1,25 @@
+import { colors } from '@/constants/colors';
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
+import React, { useState } from 'react';
 import {
+  Image,
+  Platform,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
-  Image,
-  Platform,
 } from 'react-native';
+import {
+  Button,
+  Dialog,
+  Divider,
+  HelperText,
+  Menu,
+  Portal,
+  TextInput,
+} from 'react-native-paper';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { colors } from '@/constants/colors';
-import { router } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
-import { Divider, Menu, Button } from 'react-native-paper';
-import React, { useState } from 'react';
 
 const styles = StyleSheet.create({
   container: {
@@ -113,6 +121,9 @@ export default function ProfileScreen() {
     }
   };
 
+  const [feedbackVisible, setFeedbackVisible] = useState(false);
+  const [feedbackText, setFeedbackText] = useState('');
+
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['left', 'right']}>
       <View
@@ -178,11 +189,64 @@ export default function ProfileScreen() {
         <Divider style={styles.divider} />
         <Text style={styles.headerText}>Support</Text>
         <View style={styles.row}>
-          {/* PLACEHOLDER FOR FEEDBACK */}
+          {/* FEEDBACK*/}
           <Text style={styles.label}>Feedback</Text>
-          <Text style={styles.bodyText}>
-            {/* MAKE SURE TO EDIT THIS LATER user.feedback*/}
-          </Text>
+          <TouchableOpacity onPress={() => setFeedbackVisible(true)}>
+            <Text
+              style={[
+                styles.bodyText,
+                { textDecorationLine: 'underline', fontWeight: 'bold' },
+              ]}
+            >
+              Feedback
+            </Text>
+          </TouchableOpacity>
+          <Portal>
+            <Dialog
+              style={{ backgroundColor: colors.light.primary }}
+              visible={feedbackVisible}
+              onDismiss={() => setFeedbackVisible(false)}
+            >
+              <Dialog.Title
+                style={{ fontWeight: 'bold', color: colors.light.lightSurface }}
+              >
+                Send Feedback
+              </Dialog.Title>
+              <Dialog.Content>
+                <TextInput
+                  multiline
+                  numberOfLines={4}
+                  placeholder="Write your feedback here..."
+                  placeholderTextColor={colors.light.secondary}
+                  value={feedbackText}
+                  textColor={colors.light.secondary}
+                  onChangeText={setFeedbackText}
+                  style={{ backgroundColor: 'transparent' }}
+                />
+                <HelperText
+                  type={feedbackText.trim().length === 0 ? 'error' : 'info'}
+                  visible={feedbackText.trim().length === 0}
+                >
+                  {feedbackText.trim().length === 0 && 'Feedback is required'}
+                </HelperText>
+              </Dialog.Content>
+              <Dialog.Actions>
+                <Button onPress={() => setFeedbackVisible(false)}>
+                  Cancel
+                </Button>
+                <Button
+                  onPress={() => {
+                    // Handle feedback submission logic here, e.g, send to NoteNino work email address
+                    // ? @JoshuaEgwa is this possible to do? if so code will be added later for it
+                    console.log('[PROFILE] Feedback Submitted:', feedbackText);
+                    setFeedbackVisible(false);
+                  }}
+                >
+                  Submit
+                </Button>
+              </Dialog.Actions>
+            </Dialog>
+          </Portal>
         </View>
         <TouchableOpacity
           style={{
