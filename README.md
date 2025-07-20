@@ -34,6 +34,8 @@ SUPABASE_ANON_KEY=your_key_here
 
 ## Running the Application
 
+
+### Frontend
 ```bash
 # install dependencies
 yarn install
@@ -46,5 +48,20 @@ npx expo prebuild
 # start development server with cache cleared
 npx expo start -c  # then press 's' to open in Expo Go
 ```
+### Backend
+```bash
+# backend instructions (TENATIVE)
+cd backend
+# create an backend.env
+touch .env
 
+# make to add these values to your .env
+#   OPENAI_API_KEY="yourkey"
+#   PORT=3000`
 
+yarn audit
+yarn dev
+
+# open another terminal and run this command
+curl -X POST -F "audio=@<PATH_TO_YOUR_AUDIO>" -F "filename=< YOUR_AUDIO_FILE >" http://localhost:3000/transcribe
+```
