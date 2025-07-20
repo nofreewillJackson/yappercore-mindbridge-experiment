@@ -25,8 +25,6 @@ NoteNino is a cross-platform speech-to-text application that allows users to rec
 Create a `.env` file in the root. Required keys:
 
 ```env
-OPENAI_API_KEY=your_api_key_here
-
 # OBTAIN THESE FROM https://supabase.com
 SUPABASE_URL=your_url_here
 SUPABASE_ANON_KEY=your_key_here
@@ -34,6 +32,7 @@ SUPABASE_ANON_KEY=your_key_here
 
 ## Running the Application
 
+### Frontend
 ```bash
 # install dependencies
 yarn install
@@ -46,5 +45,23 @@ npx expo prebuild
 # start development server with cache cleared
 npx expo start -c  # then press 's' to open in Expo Go
 ```
+### Backend
+```bash
+# backend instructions (TENATIVE)
+cd backend
+# create an backend.env
+touch .env
 
+# make to add these values to your .env
+#   OPENAI_API_KEY="yourkey"
+#   PORT=3000`
+yarn install
+yarn audit
+yarn dev
 
+# open another terminal and run this command (IF CURL IS NOT INSTALLED USE POSTMAN)
+curl -X POST -F "audio=@<PATH_TO_YOUR_AUDIO>" -F "filename=< YOUR_AUDIO_FILE >" http://localhost:3000/transcribe
+
+# example command with absolute
+# curl -X POST -F "audio=@/Users/YOURUSERNMAE/NoteNino/backend/uploads/test.m4a" -F "filename=test.m4a"  http://localhost:3000/transcribe
+```
