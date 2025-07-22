@@ -32,6 +32,9 @@ selected_adr=${files[$adr_choice-1]}
 printf "Enter a short, descriptive name for the diagram (e.g., 'proposed-workflow'): "
 read diagram_name
 
+# Michael's suggestion
+diagram_name="${diagram_name// /-}"
+
 if [ -z "$diagram_name" ]; then
     echo "Error: Diagram name cannot be empty."
     exit 1
