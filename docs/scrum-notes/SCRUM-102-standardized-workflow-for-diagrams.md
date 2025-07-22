@@ -31,5 +31,20 @@
 - The Excalidraw ecosystem is more powerful than I first thought. The ability to embed the source in the SVG is a game-changer for a "docs-as-code" workflow.
 
 ### Next Steps
-- [ ] Submit the final ADR for team review.
-- [ ] Prepare to walk the team through the new workflow in the next sync.
+Problem: Why VS Code shows my file as a plain SVG instead of opening the Excalidraw editor.
+
+Payload somehow disappears after clicking export.
+
+```html
+<!-- svg-source:excalidraw -->
+<!-- payload-type:application/vnd.excalidraw+json -->
+<!-- payload-version:2 -->
+<!-- payload-start -->
+    …compressed JSON of every element…
+<!-- payload-end -->
+```
+
+Therefore it's an arbitrary SVG not recognized by Excalidraw. This isn't a trivial bug. 
+
+![test](../assets/diagrams/adr-SCRUM-102-deez-tests.excalidraw.svg)
+
