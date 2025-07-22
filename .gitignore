@@ -47,7 +47,12 @@ app-example
 ios
 android
 .env
-.vscode
+# gnore everything in .vscode
+.vscode/*
+
+# but allow settings.json explicitly
+!.vscode/settings.json
+
 .logs
 *.gypi
 build

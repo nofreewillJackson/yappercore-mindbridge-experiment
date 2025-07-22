@@ -38,8 +38,7 @@ We will adopt a standardized workflow for creating, storing, and reviewing diagr
 
 * **Negative:**
     * **It's not immediately obvious that an `.excalidraw.svg` file is editable.** This requires team discipline and awareness to avoid corrupting the file with a non-Excalidraw editor.
-    * We are creating a soft dependency on the Excalidraw toolchain.
+    * The workflow requires team awareness to not corrupt the editable SVG files even with Excalidraw editor. The script and workflow guide makes this braindead easy to avoid, but ultimately, the onus is on the developer to put effort on that.
 
 * **Follow-ups:**
-    * This decision should be added to our team's contribution and onboarding guides, with clear instructions on the `.excalidraw.svg` format.
-    * For an enhanced developer experience, team members can optionally use the official **Excalidraw extension for VS Code** to edit diagrams directly within their editor. This is not a requirement, as the workflow is fully supported via the Excalidraw website or any offline Excalidraw plugins from apps like Obsidian.
+    * Create tickets to migrate any high-value, existing diagrams to the new Excalidraw standard.

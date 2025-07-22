@@ -46,5 +46,43 @@ Payload somehow disappears after clicking export.
 
 Therefore it's an arbitrary SVG not recognized by Excalidraw. This isn't a trivial bug. 
 
-![test](../assets/diagrams/adr-SCRUM-102-deez-tests.excalidraw.svg)
 
+We needed our `.excalidraw.svg` exports to be:
+
+1. Editable and theme‑aware in VS Code  
+2. Snug to the drawing (no large blank margins)  
+3. Transparent background for clean static embeds  
+
+The following `.vscode/settings.json` achieves this:
+
+```jsonc
+// .vscode/settings.json
+{
+  "excalidraw.image": {
+    "exportScale": 1,
+    "exportEmbedScene": true,     // embed the JSON payload so the file stays editable and picks up the user’s VS Code theme
+    "exportFit": true,            // automatically crop whitespace around the drawing
+    "exportPadding": 0,           // no extra padding
+    "exportWithBackground": false,// leave background transparent
+    "exportWithDarkMode": false   // always export in light palette (dark ink)
+  },
+  "excalidraw.theme": "dark"       // in‑editor, show light ink on dark canvas for dark‑theme users
+}
+```
+
+
+
+![test.](../assets/diagrams/adr-SCRUM-102-test.excalidraw.svg)
+
+### Payload Fix vs. Circumvention
+
+The underlying payload‑insertion bug wasn’t directly patched, instead, we’ve copletely circumvented it by embedding the scene automatically on save.
+
+Why? Without these settings, developers would continually manually export, risking lost payloads and broken editability.
+
+# Warning Workflow:
+If you ever encounter an .svg that fails to open in the Excalidraw extension (i.e., the embedded JSON payload is missing), stop! do not commit or push that file.  Once the payload is gone, the diagram’s live editability is irreversibly destroyed.
+
+I must put that on the `docs/guide/`.
+
+[Related Guide](../guide/living-diagram-workflow-SCRUM-102.MD)
