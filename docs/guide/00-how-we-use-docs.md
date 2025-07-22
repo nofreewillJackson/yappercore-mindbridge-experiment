@@ -19,7 +19,7 @@ This repo keeps **all durable knowledge** inside the `docs/` tree so new contrib
 Clarified the roles: Scrum note is your daily "work diary," while the ADR is the permanent "book of law." The context from here can be the rough draft for the ADR
 Scrum Notes can be messy, non-standard. It's a log that shows the context of what happened that lead to this task and the actions listed, even if unsuccessful or you crashed out. Sections can even be removed if the developer wishes so.
 
-The doc workflow is not trying to micro-manage you. You can be as lazy and rough as you want, the point is there was a paper-trail even if half-assed.
+The doc workflow is not trying to micro-manage you. You can be as lazy and rough as you want `just can't wrong`- anti-information is worse than no information. The point is there was a paper-trail even if half-assed.
 
 <details>
 <summary> (Click to show) Expanded justification for: "Why in-repo docs vs Confluence/Jira" </summary>
