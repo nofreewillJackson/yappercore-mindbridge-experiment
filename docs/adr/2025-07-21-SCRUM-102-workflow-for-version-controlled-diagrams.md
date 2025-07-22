@@ -37,7 +37,7 @@ We will adopt a standardized workflow for creating, storing, and reviewing diagr
     * Diagrams will be easily accessible to all stakeholders directly within the GitHub UI.
 
 * **Negative:**
-    * **It's not immediately obvious that an `.excalidraw.svg` file is editable.** This requires team discipline and awareness to avoid corrupting the file with a non-Excalidraw editor.
+    * **It's immediately obvious that an `.excalidraw.svg` file is editable, but that assumes the dev read the guides as they should** This requires team discipline and awareness to avoid corrupting the file with a non-Excalidraw editor or an erroneous manual export.
     * The workflow requires team awareness to not corrupt the editable SVG files even with Excalidraw editor. The script and workflow guide makes this braindead easy to avoid, but ultimately, the onus is on the developer to put effort on that.
 
 * **Follow-ups:**
