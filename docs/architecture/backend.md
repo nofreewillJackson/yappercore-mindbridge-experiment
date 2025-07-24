@@ -1,0 +1,1 @@
+![test](../assets/diagrams/adr-SCRUM-98-backend-architecture.excalidraw.svg)
