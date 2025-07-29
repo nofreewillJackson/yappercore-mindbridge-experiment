@@ -1,6 +1,6 @@
 import { promises as fs } from 'fs';
 import { join } from 'path';
-import { AudioStorePort } from '../../../features/transcription/ports/AudioStorePort';
+import { AudioStorePort } from '../../../features/transcription/ports/AudioStoragePort';
 
 export const localFsAudioStore: AudioStorePort = {
   async save(buf, filename) {

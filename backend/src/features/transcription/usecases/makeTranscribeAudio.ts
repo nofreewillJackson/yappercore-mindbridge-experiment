@@ -1,5 +1,5 @@
-import { SpeechToTextPort } from '../ports/SpeechToTextPort';
-import { AudioStorePort } from '../ports/AudioStorePort';
+import { SpeechToTextPort } from '../ports/SpeechRecognitionPort';
+import { AudioStorePort } from '../ports/AudioStoragePort';
 import { Transcript } from '../entities/Transcript';
 
 interface Deps {

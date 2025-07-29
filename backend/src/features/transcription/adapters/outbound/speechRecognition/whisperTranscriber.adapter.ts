@@ -1,6 +1,6 @@
 import fs from 'fs';
 import OpenAI from 'openai';
-import { SpeechToTextPort } from '../../features/transcription/ports/SpeechToTextPort';
+import { SpeechToTextPort } from '../../features/transcription/ports/SpeechRecognitionPort';
 
 export const whisperTranscriber: SpeechToTextPort = {
   async transcribe(path) {
