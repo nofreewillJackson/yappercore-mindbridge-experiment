@@ -4,5 +4,10 @@
   },
   "ios": {
     "bundleIdentifier": "com.anonymous.noteninomonorepo"
+  },
+  "extra": {
+    "eas": {
+      "projectId": "61489e80-b289-4b59-812e-92570d496d20"
+    }
   }
 }

@@ -1,9 +1,7 @@
-import { StorageIdentifier } from "./AudioStoragePort"; 
-/**
- * Imported custom type StorageIdentifier that is much more intuitive for future uses.
- */
-export interface SpeechRecognitionPort{
+/* import type { Readable } from 'stream'; */
+// just found out openAI SDK has toFile which negates the spooling method
 
-	transcribeFromStorage(id: StorageIdentifier): Promise<string>;
+export interface SpeechRecognitionPort {
+  // Change 'audioStream: Readable' to 'audioBuffer: Buffer'
+  transcribe(audioBuffer: Buffer, filename: string): Promise<string>;
 }
-

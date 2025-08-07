@@ -1,12 +1,13 @@
+// /home/temp/dev/repos/NoteNino/backend/src/features/transcription/ports/AudioStoragePort.ts
 export type StorageIdentifier = string;
 
-/**
- * Refactored the audio storage interface for clarity and stronger typing
- *
- * - Renamed `AudioStorePort` -> `AudioStoragePort` for better describe its purpose
- * - Renamed method `save` -> `saveAudioFile` to better describe its action
- * - introduced `StorageIdentifier` type alias for the returned stored path
- */
 export interface AudioStoragePort {
-	saveAudioFile(upload: Buffer, filename: string): Promise<StorageIdentifier>;
+  // This is the key method for our cloud-native use case.
+  getAudioBuffer(id: StorageIdentifier): Promise<Buffer>;
+
+  // This method is for our cleanup step. Make it optional.
+  deleteAudioFile?(id: StorageIdentifier): Promise<void>;
+
+  // This method is for the legacy local flow. Make it optional.
+  saveAudioFile?(upload: Buffer, filename: string): Promise<StorageIdentifier>;
 }

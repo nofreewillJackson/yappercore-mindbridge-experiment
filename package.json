@@ -19,10 +19,6 @@
     "new:diagram": "./scripts/new-diagram.sh",
     "new:scrum": "./scripts/new-scrum-note.sh"
   },
-  "version": "1.0.0",
-  "dependencies": {
-    "expo": "~53.0.17",
-    "react": "19.0.0",
-    "react-native": "0.79.5"
-  }
+  
+  "version": "1.0.0"
 }

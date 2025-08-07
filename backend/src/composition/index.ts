@@ -1,22 +1,47 @@
-import { buildTranscriptionRouter } from '../features/transcription/routes/buildTranscriptionRouter.js';
-import { makeTranscribeController } from '../features/transcription/controllers/makeTranscribeController.js';
-import { makeTranscribeAudio } from '../features/transcription/usecases/makeTranscribeAudio.js';
-import { whisperTranscriber } from '../adapters/ai/whisperTranscriber.adapter.js';
-import { localFsAudioStore } from '../adapters/ai/storage/localFsAudioStore.adapter.js';
-// ^^ create the adapters(low lvl dep)
+import {
+  OPENAI_API_KEY,
+  SUPABASE_URL,
+  SUPABASE_SERVICE_KEY,
+  SUPABASE_BUCKET_NAME,
+} from '../env'; // env.ts, NOT ../..`.env`
+import { buildTranscriptionRouter } from '../features/transcription/adapters/inbound/http/routers/buildTranscriptionRouter';
+import { makeTranscribeController } from '../features/transcription/adapters/inbound/http/controllers/makeTranscribeController';
+import { makeTranscribeAudio } from '../features/transcription/usecases/makeTranscribeAudio';
+import { makeWhisperTranscriber } from '../features/transcription/adapters/outbound/speechRecognition/makeWhisperTranscriber.adapter';
+import { makeSupabaseAudioStore } from '../features/transcription/adapters/outbound/storage/makeSupabaseAudioStore.adapter';
+import type { AudioStoragePort } from '../features/transcription/ports/AudioStoragePort';
+/* import { makeLocalFsAudioStore } from '../features/transcription/adapters/outbound/storage/makeLocalFsAudioStore.adapter'; */
 
-// create use case , inject adapters
-const transcribeUseCase = makeTranscribeAudio({
-  stt: whisperTranscriber,
-  store: localFsAudioStore,
+//  Instantiate adapters
+const whisperTranscriber = makeWhisperTranscriber({
+  apiKey: OPENAI_API_KEY,
 });
 
-// create the controller and inject the use case
-const transcribeController = makeTranscribeController(transcribeUseCase);
+/* const localFsAudioStore = makeLocalFsAudioStore({
+  uploadDir: 'uploads',
+  preventOverwrite: true,
+}); */
 
-// create the router and inject the controller
+// Replace the local FS store with the Supabase store
+const supabaseAudioStore: AudioStoragePort = makeSupabaseAudioStore({
+  // Use the clean, validated variables. No more errors!
+  url: SUPABASE_URL,
+  serviceKey: SUPABASE_SERVICE_KEY,
+  bucketName: SUPABASE_BUCKET_NAME,
+});
+
+// Dependency injection
+const transcribeUseCase = makeTranscribeAudio({
+  speechRecognition: whisperTranscriber,
+  store: supabaseAudioStore, // Inject the new adapter
+});
+
+// The controller factory now needs to be updated to match the new use case signature
+const transcribeController = makeTranscribeController({
+  transcribe: transcribeUseCase,
+});
+
+//  Router
 export const transcriptionRouter = buildTranscriptionRouter({
   transcribeController,
 });
-
-// used by main.ts

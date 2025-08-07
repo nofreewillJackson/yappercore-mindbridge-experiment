@@ -1,13 +1,14 @@
 import { Router } from 'express';
-import multer from 'multer';
+// No longer need multer!
+import type { RequestHandler } from 'express';
 
-import { makeTranscribeController } from '../controllers/makeTranscribeController';
+interface Deps {
+  transcribeController: RequestHandler;
+}
 
-export const buildTranscriptionRouter = (deps: {
-  transcribeController: ReturnType<typeof makeTranscribeController>;
-}) => {
-  const r = Router();
-  const upload = multer(); // inmemory storage
-  r.post('/transcribe', upload.single('audio'), deps.transcribeController);
-  return r;
+export const buildTranscriptionRouter = ({ transcribeController }: Deps) => {
+  const router = Router();
+  // The route no longer uses multer. It's a standard JSON endpoint.
+  router.post('/transcribe', transcribeController);
+  return router;
 };

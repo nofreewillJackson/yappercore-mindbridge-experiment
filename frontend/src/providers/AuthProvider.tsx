@@ -1,0 +1,92 @@
+// src/providers/AuthProvider.tsx
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import { supabase } from '@/lib/supabase';
+import { User, Session } from '@supabase/supabase-js';
+import { useRouter, useSegments, useRootNavigationState } from 'expo-router';
+import { useSupabaseOAuthRedirect } from '@/hooks/useSupabaseOAuthRedirect';
+import { ActivityIndicator, View } from 'react-native';
+
+// ─────────────────────────────────────────────────────────────
+// Context type
+interface AuthContextValue {
+  user: User | null;
+  session: Session | null;
+}
+
+// ─────────────────────────────────────────────────────────────
+// Context + Hook
+const AuthContext = createContext<AuthContextValue | undefined>(undefined);
+
+export const useAuth = () => {
+  const ctx = useContext(AuthContext);
+  if (!ctx) throw new Error('useAuth must be used within <AuthProvider>');
+  return ctx;
+};
+
+// ─────────────────────────────────────────────────────────────
+// Provider
+export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
+  const [user, setUser] = useState<User | null>(null);
+  const [session, setSession] = useState<Session | null>(null);
+  const [isLoading, setIsLoading] = useState(true); // ← loading state
+
+  const router = useRouter();
+  const segments = useSegments();
+  const navigationState = useRootNavigationState();
+
+  useSupabaseOAuthRedirect();
+
+  // ────────────────
+  // Load session on mount and subscribe to auth changes
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setSession(session);
+      setUser(session?.user ?? null);
+      setIsLoading(false);
+    });
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      (_event, session) => {
+        setSession(session);
+        setUser(session?.user ?? null);
+      }
+    );
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  // ────────────────
+  // Handle login/logout redirection
+  useEffect(() => {
+    const isRouterReady = Boolean(navigationState?.key);
+    const hasSegments = segments.length > 0;
+    const isUserLoaded = user !== undefined;
+
+    if (!isRouterReady || !hasSegments || !isUserLoaded) return;
+
+    const inApp = segments[0] === '(tabs)';
+
+    if (!user && inApp) {
+      router.replace('/login');
+    } else if (user && !inApp) {
+      router.replace('/(tabs)/home');
+    }
+  }, [user, segments, navigationState]);
+
+  // ────────────────
+  // Loading fallback
+  if (isLoading) {
+    return (
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+        <ActivityIndicator size="large" />
+      </View>
+    );
+  }
+
+  // ────────────────
+  return (
+    <AuthContext.Provider value={{ user, session }}>
+      {children}
+    </AuthContext.Provider>
+  );
+};

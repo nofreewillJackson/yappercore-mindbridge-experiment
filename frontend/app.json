@@ -1,44 +1,29 @@
 {
   "expo": {
-    "name": "NoteNino",
-    "slug": "NoteNino",
+    "name": "NoteNino Frontend EXP",
+    "slug": "notenino-frontend-exp",
+    "scheme": "notenino-exp",
     "version": "1.0.0",
-    "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
-    "scheme": "notenino",
-    "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
+    "main": "expo-router/entry",
     "ios": {
-      "supportsTablet": true,
-      "bundleIdentifier": "com.michaelelderazurevauban.NoteNino"
+      "bundleIdentifier": "com.notenino.exp",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
-      },
-      "edgeToEdgeEnabled": true,
-      "package": "com.michaelelderazurevauban.NoteNino"
+      "package": "com.notenino.exp"
     },
     "web": {
-      "bundler": "metro",
-      "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "bundler": "metro"
     },
-    "plugins": [
-      "expo-router",
-      [
-        "expo-splash-screen",
-        {
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 200,
-          "resizeMode": "contain",
-          "backgroundColor": "#ffffff"
-        }
-      ]
-    ],
-    "experiments": {
-      "typedRoutes": true
-    }
+    "plugins": ["expo-router"],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "e486f416-5f37-48e6-bd1c-f3e9e738abb8"
+      }
+    },
+    "owner": "freewilljackson"
   }
 }
