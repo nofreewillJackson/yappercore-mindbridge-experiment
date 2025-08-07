@@ -1,13 +1,19 @@
-// REMOVE all 'fs' and 'path' imports
+/**
+ * Adapter: OpenAI Whisper transcription.
+ *
+ * Converts a Node `Buffer` into a file-like object via `toFile`, then calls
+ * the Whisper transcription endpoint. Returns plain text.
+ *
+ * Errors:
+ * - Throws when the API call fails. The use case decides how to surface it.
+ */
 import OpenAI from 'openai';
-import { toFile } from 'openai/uploads'; //  <-- ADD this import
+import { toFile } from 'openai/uploads';
 import type { SpeechRecognitionPort } from '../../../ports/SpeechRecognitionPort';
 
 interface WhisperTranscriberConfig {
   apiKey: string;
 }
-
-// DELETE the entire 'toFsReadStream' helper function
 
 export const makeWhisperTranscriber = (
   config: WhisperTranscriberConfig
@@ -15,30 +21,21 @@ export const makeWhisperTranscriber = (
   if (!config.apiKey) {
     throw new Error('WhisperTranscriber requires a valid OpenAI API key.');
   }
-
   const openai = new OpenAI({ apiKey: config.apiKey });
 
   return {
-    // UPDATE the method signature to accept a Buffer
-    transcribe: async (
-      audioBuffer: Buffer,
-      filename: string
-    ): Promise<string> => {
+    transcribe: async (audioBuffer: Buffer, filename: string): Promise<string> => {
       try {
-        // Use the 'toFile' utility to prepare the buffer for upload
         const file = await toFile(audioBuffer, filename);
-
         const response = await openai.audio.transcriptions.create({
-          file: file, //  <-- Pass the prepared file object
+          file,
           model: 'whisper-1',
         });
-
         return response.text;
       } catch (error) {
         console.error('Whisper API request failed.', error);
         throw new Error('Transcription service failed.', { cause: error });
       }
-      // The 'finally' block for deleting the temp file is no longer needed
     },
   };
 };

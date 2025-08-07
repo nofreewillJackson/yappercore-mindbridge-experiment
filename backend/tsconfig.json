@@ -1,9 +1,10 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "module": "CommonJS",       
+    "module": "CommonJS",
     "moduleResolution": "Node",
     "strict": true,
+    "exactOptionalPropertyTypes": true,
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
     "esModuleInterop": true,
@@ -13,6 +14,6 @@
     "rootDir": "src",
     "declaration": false
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx", "env.ts"],
+  "include": ["src/**/*.ts", "src/**/*.tsx", "src/types/**/*.d.ts", "env.ts"],
   "exclude": ["node_modules", "dist"]
 }

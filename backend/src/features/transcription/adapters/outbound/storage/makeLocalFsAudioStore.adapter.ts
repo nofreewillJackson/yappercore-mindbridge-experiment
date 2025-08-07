@@ -1,54 +1,48 @@
+/**
+ * Adapter: Local filesystem store (read/write).
+ *
+ * Useful for local/dev setups where you want to write files to disk.
+ * Implements both reader and writer ports.
+ *
+ * Notes:
+ * - No `process.env` usage here; pass config explicitly from composition.
+ * - `saveAudioFile` respects `preventOverwrite` by using the 'wx' flag.
+ */
 import { promises as fs } from 'fs';
 import { join, basename } from 'path';
 import type {
-  AudioStoragePort,
+  AudioBlobReaderPort,
   StorageIdentifier,
-} from '../../../ports/AudioStoragePort';
+} from '../../../ports/AudioBlobReaderPort';
+import type { AudioBlobWriterPort } from '../../../ports/AudioBlobWriterPort';
 
 interface LocalFsAudioStoreConfig {
-  uploadDir?: string;
+  uploadDir?: string; // default 'uploads' folderr
   preventOverwrite?: boolean;
 }
 
 export const makeLocalFsAudioStore = (
   config: LocalFsAudioStoreConfig = {}
-): AudioStoragePort => {
-  const targetDirectory =
-    config.uploadDir ?? process.env['UPLOAD_DIR'] ?? 'uploads';
+): AudioBlobReaderPort & AudioBlobWriterPort => {
+  const targetDirectory = config.uploadDir ?? 'uploads';
   const preventOverwrite = config.preventOverwrite ?? false;
 
   return {
-    saveAudioFile: async (
-      upload: Buffer,
-      filename: string
-    ): Promise<StorageIdentifier> => {
-      try {
-        await fs.mkdir(targetDirectory, { recursive: true });
-        const safeFilename = basename(filename);
-        const fullPath = join(targetDirectory, safeFilename);
-        const writeFlag = preventOverwrite ? 'wx' : 'w';
-        await fs.writeFile(fullPath, upload, { flag: writeFlag });
-        return fullPath;
-      } catch (error) {
-        if ((error as NodeJS.ErrnoException).code === 'EEXIST') {
-          throw new Error(
-            `File "${filename}" already exists and overwriting is disabled.`
-          );
-        }
-        console.error(`Failed to save audio file: ${filename}`, error);
-        throw new Error('Audio storage failed.', { cause: error });
-      }
+    async saveAudioFile(upload: Buffer, filename: string): Promise<StorageIdentifier> {
+      await fs.mkdir(targetDirectory, { recursive: true });
+      const safeFilename = basename(filename);
+      const fullPath = join(targetDirectory, safeFilename);
+      const flag = preventOverwrite ? 'wx' : 'w';
+      await fs.writeFile(fullPath, upload, { flag });
+      return fullPath;
     },
 
-    getAudioBuffer: async (filePath: StorageIdentifier): Promise<Buffer> => {
-      try {
-        // Use the promises-based `fs.readFile` to get the entire file content as a buffer.
-        const buffer = await fs.readFile(filePath);
-        return buffer;
-      } catch (error) {
-        console.error(`Could not read file into buffer: ${filePath}`, error);
-        throw new Error(`Storage error: failed to get buffer for ${filePath}.`);
-      }
+    async getAudioBuffer(filePath: StorageIdentifier): Promise<Buffer> {
+      return fs.readFile(filePath);
+    },
+
+    async deleteAudioFile(filePath: StorageIdentifier): Promise<void> {
+      await fs.unlink(filePath);
     },
   };
 };

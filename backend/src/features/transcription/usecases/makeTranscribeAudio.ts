@@ -1,33 +1,52 @@
+/**
+ * Use case: Transcribe audio from a storage key.
+ *
+ * Steps:
+ * 1) Read bytes for `filePath` from the storage reader
+ * 2) Send the bytes to the speech recognition port
+ * 3) Return a typed `Transcript` entity
+ *
+ * Notes:
+ * - `filePath` is a storage identifier (e.g., a Supabase object key)
+ * - `fileName` is derived for display; if you prefer explicitness,
+ *   pass an `originalFileName` from the client instead
+ */
 import crypto from 'crypto';
 import type { SpeechRecognitionPort } from '../ports/SpeechRecognitionPort';
-import type { AudioStoragePort } from '../ports/AudioStoragePort';
+import type { AudioBlobReaderPort } from '../ports/AudioBlobReaderPort';
 import type { Transcript } from '../entities/Transcript';
 
 interface Deps {
   speechRecognition: SpeechRecognitionPort;
-  store: AudioStoragePort;
+  audioReader: AudioBlobReaderPort;
 }
 
-export const makeTranscribeAudio = ({ speechRecognition, store }: Deps) => {
-  // The function signature changes to accept the file path
-  return async (filePath: string): Promise<Transcript> => {
-    // 1. Extract filename from the path (e.g., "public/audio.m4a" -> "audio.m4a")
-    const fileName = filePath.split('/').pop() ?? 'unknown-file';
+export const makeTranscribeAudio = ({
+  speechRecognition,
+  audioReader,
+}: Deps) => {
+  return {
+    /**
+     * Orchestrates the transcription for a stored audio object.
+     *
+     * @param filePath - storage key or path (e.g., "user/ts/clip.m4a")
+     * @returns a `Transcript` representing the recognized text
+     * @throws Error when storage download or recognition fails
+     */
+    transcribe: async (filePath: string): Promise<Transcript> => {
+      const fileName = filePath.split('/').pop() ?? 'unknown-file';
+      const audioBuffer = await audioReader.getAudioBuffer(filePath);
+      const transcriptText = await speechRecognition.transcribe(
+        audioBuffer,
+        fileName
+      );
 
-    // 2. Fetch the audio file's data from the storage provider (Supabase)
-    const audioBuffer = await store.getAudioBuffer(filePath);
-
-    // 3. Pass the buffer to the Whisper adapter (which is already fixed!)
-    const transcriptionText = await speechRecognition.transcribe(
-      audioBuffer,
-      fileName
-    );
-
-    return {
-      uuid: crypto.randomUUID(),
-      fileName,
-      transcriptText: transcriptionText,
-      creationDate: new Date(),
-    };
+      return {
+        uuid: crypto.randomUUID(),
+        fileName,
+        transcriptText,
+        creationDate: new Date(),
+      };
+    },
   };
 };

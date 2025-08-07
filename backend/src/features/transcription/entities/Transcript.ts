@@ -1,12 +1,15 @@
+/**
+ * Domain entity: a speech transcription.
+ *
+ * Represents the result of turning an audio file into text.
+ * Invariants:
+ * - `uuid` is a unique identifier for this transcription event
+ * - `fileName` is the original display name (not a storage key)
+ * - `creationDate` is when the transcription was produced
+ */
 export interface Transcript {
   uuid: string;
   fileName: string;
-  transcriptText: string; // changed from text to prevent ambiguity
-  creationDate: Date; // D is cap bc Date is js class constructor.
-  // named object types(type/interface) are also Capitalized
+  transcriptText: string;
+  creationDate: Date;
 }
-
-/**
- * Renamed ambiguous member names to reflect the specific nature of what the members do.
- *
- */

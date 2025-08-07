@@ -11,18 +11,18 @@ export interface Transcript {
   uuid: string;
   fileName: string;
   transcriptText: string;
-  creationDate: string;           // ⇢ parse to Date in UI if needed
+  creationDate: string; // ⇢ parse to Date in UI if needed
 }
 
 type HookState = {
   isLoading: boolean;
-  progress: number;               // 0 → 1, -1 = idle / unknown
+  progress: number; // 0 → 1, -1 = idle / unknown
   error: string | null;
   data: Transcript | null;
 };
 
 export const useTranscribeAudio = () => {
-  const { session } = useAuth();   // AuthProvider must expose `session`
+  const { session } = useAuth(); // AuthProvider must expose `session`
   const [state, setState] = useState<HookState>({
     isLoading: false,
     progress: -1,
@@ -42,9 +42,9 @@ export const useTranscribeAudio = () => {
     const doc = await DocumentPicker.getDocumentAsync({ type: 'audio/*' });
     if (doc.canceled) return;
 
-    const asset     = doc.assets[0];
-    const fileName  = asset.name ?? 'audio';
-    const filePath  = `${session!.user.id}/${Date.now()}-${fileName}`;
+    const asset = doc.assets[0];
+    const fileName = asset.name ?? 'audio';
+    const filePath = `${session!.user.id}/${Date.now()}-${fileName}`;
 
     try {
       setState({ isLoading: true, progress: 0, error: null, data: null });
@@ -53,7 +53,10 @@ export const useTranscribeAudio = () => {
       const blob =
         Platform.OS === 'web'
           ? await (await fetch(asset.uri)).blob()
-          : await uriToBlob(asset.uri, asset.mimeType ?? 'application/octet-stream');
+          : await uriToBlob(
+              asset.uri,
+              asset.mimeType ?? 'application/octet-stream'
+            );
 
       /* ─── size guard (25 MB whisper sync limit) ─── */
       if (blob.size > 25 * 1024 * 1024) {
@@ -105,7 +108,9 @@ export const useTranscribeAudio = () => {
 /* ────────────────────────────────────────────── */
 
 async function uriToBlob(uri: string, mimeType: string): Promise<Blob> {
-  const base64 = await FS.readAsStringAsync(uri, { encoding: FS.EncodingType.Base64 });
+  const base64 = await FS.readAsStringAsync(uri, {
+    encoding: FS.EncodingType.Base64,
+  });
   const buffer = Buffer.from(base64, 'base64');
   return new Blob([buffer], { type: mimeType });
 }

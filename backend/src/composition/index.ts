@@ -1,47 +1,78 @@
+/**
+ * Composition root (a.k.a. application wiring).
+ *
+ * Responsibilities:
+ * - Build infrastructure clients (Supabase, OpenAI)
+ * - Instantiate adapters (inbound/outbound), use cases, and controllers
+ * - Export ready-to-mount Express routers and middlewares
+ * - Define global policies like CORS
+ *
+ * This module contains **no business logic**. It only connects parts together.
+ */
 import {
   OPENAI_API_KEY,
   SUPABASE_URL,
   SUPABASE_SERVICE_KEY,
   SUPABASE_BUCKET_NAME,
-} from '../env'; // env.ts, NOT ../..`.env`
+  FRONTEND_URL,
+} from '../env';
+import type { VerifyToken } from '../features/authentication/makeAuthMiddleware';
+import { makeAuthMiddleware } from '../features/authentication/makeAuthMiddleware';
+
 import { buildTranscriptionRouter } from '../features/transcription/adapters/inbound/http/routers/buildTranscriptionRouter';
 import { makeTranscribeController } from '../features/transcription/adapters/inbound/http/controllers/makeTranscribeController';
 import { makeTranscribeAudio } from '../features/transcription/usecases/makeTranscribeAudio';
+
 import { makeWhisperTranscriber } from '../features/transcription/adapters/outbound/speechRecognition/makeWhisperTranscriber.adapter';
-import { makeSupabaseAudioStore } from '../features/transcription/adapters/outbound/storage/makeSupabaseAudioStore.adapter';
-import type { AudioStoragePort } from '../features/transcription/ports/AudioStoragePort';
-/* import { makeLocalFsAudioStore } from '../features/transcription/adapters/outbound/storage/makeLocalFsAudioStore.adapter'; */
+import { makeSupabaseAudioBlobReader } from '../features/transcription/adapters/outbound/storage/makeSupabaseAudioBlobReader.adapter';
 
-//  Instantiate adapters
-const whisperTranscriber = makeWhisperTranscriber({
-  apiKey: OPENAI_API_KEY,
-});
+import { createClient } from '@supabase/supabase-js';
+import type { CorsOptions } from 'cors';
 
-/* const localFsAudioStore = makeLocalFsAudioStore({
-  uploadDir: 'uploads',
-  preventOverwrite: true,
-}); */
-
-// Replace the local FS store with the Supabase store
-const supabaseAudioStore: AudioStoragePort = makeSupabaseAudioStore({
-  // Use the clean, validated variables. No more errors!
+/* ----------------------------- Adapters (out) ----------------------------- */
+const whisperTranscriber = makeWhisperTranscriber({ apiKey: OPENAI_API_KEY });
+const supabaseReader = makeSupabaseAudioBlobReader({
   url: SUPABASE_URL,
   serviceKey: SUPABASE_SERVICE_KEY,
   bucketName: SUPABASE_BUCKET_NAME,
 });
 
-// Dependency injection
+/* -------------------------------- Use case -------------------------------- */
 const transcribeUseCase = makeTranscribeAudio({
   speechRecognition: whisperTranscriber,
-  store: supabaseAudioStore, // Inject the new adapter
+  audioReader: supabaseReader,
 });
 
-// The controller factory now needs to be updated to match the new use case signature
-const transcribeController = makeTranscribeController({
-  transcribe: transcribeUseCase,
-});
-
-//  Router
+/* -------------------------- Controller + Router --------------------------- */
+const transcribeController = makeTranscribeController({ transcribeUseCase });
 export const transcriptionRouter = buildTranscriptionRouter({
   transcribeController,
 });
+
+/* ----------------------------- Auth middleware ---------------------------- */
+const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_KEY);
+
+/**
+ * Verifies a bearer token via Supabase and returns a minimal user identity.
+ * Returns `null` when the token is invalid or no user exists for it.
+ */
+const verifyToken: VerifyToken = async (token) => {
+  const { data, error } = await supabase.auth.getUser(token);
+  if (error || !data.user) return null;
+  return { userId: data.user.id };
+};
+
+export const authMiddleware = makeAuthMiddleware({ verifyToken });
+
+/* --------------------------------- CORS ---------------------------------- */
+/**
+ * CORS policy for browsers. Allows the deployed frontend and a localhost dev URL.
+ * Non-browser clients (no `Origin` header) are allowed.
+ */
+const whitelist = [FRONTEND_URL, 'http://localhost:8081'];
+export const corsOptions: CorsOptions = {
+  origin: (origin, cb) => {
+    if (!origin || whitelist.includes(origin)) cb(null, true);
+    else cb(new Error('This origin is blocked by the CORS policy.'));
+  },
+};

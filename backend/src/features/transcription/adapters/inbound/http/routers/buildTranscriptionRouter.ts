@@ -1,5 +1,10 @@
+/**
+ * Router builder for the transcription HTTP endpoints.
+ *
+ * Keeps the router testable and decoupled from global state.
+ * The controller is injected, so it can be mocked in tests.
+ */
 import { Router } from 'express';
-// No longer need multer!
 import type { RequestHandler } from 'express';
 
 interface Deps {
@@ -8,7 +13,9 @@ interface Deps {
 
 export const buildTranscriptionRouter = ({ transcribeController }: Deps) => {
   const router = Router();
-  // The route no longer uses multer. It's a standard JSON endpoint.
+
+  /** POST /api/transcription/transcribe — start a transcription job */
   router.post('/transcribe', transcribeController);
+
   return router;
 };
