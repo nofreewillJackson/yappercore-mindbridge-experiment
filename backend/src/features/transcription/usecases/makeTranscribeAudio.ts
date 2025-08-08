@@ -2,12 +2,12 @@
  * Use case: Transcribe audio from a storage key.
  *
  * Steps:
- * 1) Read bytes for `filePath` from the storage reader
+ * 1) Read bytes for `storageKey` from the storage reader
  * 2) Send the bytes to the speech recognition port
  * 3) Return a typed `Transcript` entity
  *
  * Notes:
- * - `filePath` is a storage identifier (e.g., a Supabase object key)
+ * - `storageKey` is a storage identifier (e.g., a Supabase object key)
  * - `fileName` is derived for display; if you prefer explicitness,
  *   pass an `originalFileName` from the client instead
  */
@@ -29,13 +29,13 @@ export const makeTranscribeAudio = ({
     /**
      * Orchestrates the transcription for a stored audio object.
      *
-     * @param filePath - storage key or path (e.g., "user/ts/clip.m4a")
+     * @param storageKey - storage key or path (e.g., "user/ts/clip.m4a")
      * @returns a `Transcript` representing the recognized text
      * @throws Error when storage download or recognition fails
      */
-    transcribe: async (filePath: string): Promise<Transcript> => {
-      const fileName = filePath.split('/').pop() ?? 'unknown-file';
-      const audioBuffer = await audioReader.getAudioBuffer(filePath);
+    transcribe: async (storageKey: string): Promise<Transcript> => {
+      const fileName = storageKey.split('/').pop() ?? 'unknown-file';
+      const audioBuffer = await audioReader.getAudioBuffer(storageKey);
       const transcriptText = await speechRecognition.transcribe(
         audioBuffer,
         fileName

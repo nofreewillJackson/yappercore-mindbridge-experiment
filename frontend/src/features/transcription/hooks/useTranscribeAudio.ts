@@ -44,7 +44,7 @@ export const useTranscribeAudio = () => {
 
     const asset = doc.assets[0];
     const fileName = asset.name ?? 'audio';
-    const filePath = `${session!.user.id}/${Date.now()}-${fileName}`;
+    const storageKey = `${session!.user.id}/${Date.now()}-${fileName}`;
 
     try {
       setState({ isLoading: true, progress: 0, error: null, data: null });
@@ -66,7 +66,7 @@ export const useTranscribeAudio = () => {
       /* ─── upload to Supabase Storage ─── */
       const { error: uploadErr } = await supabase.storage
         .from('audio-uploads')
-        .upload(filePath, blob, {
+        .upload(storageKey, blob, {
           contentType: blob.type,
           upsert: false,
         });
@@ -80,7 +80,7 @@ export const useTranscribeAudio = () => {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({ filePath }),
+        body: JSON.stringify({ storageKey }),
       });
 
       if (!res.ok) {

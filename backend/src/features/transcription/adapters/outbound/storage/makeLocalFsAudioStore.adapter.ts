@@ -37,12 +37,12 @@ export const makeLocalFsAudioStore = (
       return fullPath;
     },
 
-    async getAudioBuffer(filePath: StorageIdentifier): Promise<Buffer> {
-      return fs.readFile(filePath);
+    async getAudioBuffer(storageKey: StorageIdentifier): Promise<Buffer> {
+      return fs.readFile(storageKey);
     },
 
-    async deleteAudioFile(filePath: StorageIdentifier): Promise<void> {
-      await fs.unlink(filePath);
+    async deleteAudioFile(storageKey: StorageIdentifier): Promise<void> {
+      await fs.unlink(storageKey);
     },
   };
 };

@@ -27,13 +27,13 @@ export const makeSupabaseAudioBlobReader = (
   const supabase: SupabaseClient = createClient(config.url, config.serviceKey);
 
   return {
-    getAudioBuffer: async (filePath: StorageIdentifier): Promise<Buffer> => {
+    getAudioBuffer: async (storageKey: StorageIdentifier): Promise<Buffer> => {
       const { data, error } = await supabase.storage
         .from(config.bucketName)
-        .download(filePath);
+        .download(storageKey);
       if (error)
         throw new Error(
-          `Supabase download failed for "${filePath}": ${error.message}`
+          `Supabase download failed for "${storageKey}": ${error.message}`
         );
       return Buffer.from(await data.arrayBuffer());
     },

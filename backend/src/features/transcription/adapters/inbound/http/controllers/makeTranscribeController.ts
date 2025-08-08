@@ -1,5 +1,5 @@
 /**
- * HTTP controller: JSON `{ filePath }` → `Transcript`.
+ * HTTP controller: JSON `{ storageKey }` → `Transcript`.
  *
  * Responsibilities:
  * - Validate the request body (Zod)
@@ -15,24 +15,24 @@ import { z, ZodError } from 'zod';
 import type { Request, Response } from 'express';
 import type { Transcript } from '../../../../entities/Transcript';
 
-export interface TranscribeRequestDTO { filePath: string; }
+export interface TranscribeRequestDTO { storageKey: string; }
 export type TranscribeResponseDTO = Transcript;
 
 const TranscribeRequestSchema = z.object({
-  filePath: z.string().min(1, 'filePath cannot be empty.'),
+  storageKey: z.string().min(1, 'storageKey cannot be empty.'),
 });
 
 interface Deps {
   transcribeUseCase: {
-    transcribe(filePath: string): Promise<Transcript>;
+    transcribe(storageKey: string): Promise<Transcript>;
   };
 }
 
 export const makeTranscribeController = ({ transcribeUseCase }: Deps) => {
   return async function transcribeController(req: Request, res: Response) {
     try {
-      const { filePath } = TranscribeRequestSchema.parse(req.body);
-      const result = await transcribeUseCase.transcribe(filePath);
+      const { storageKey } = TranscribeRequestSchema.parse(req.body);
+      const result = await transcribeUseCase.transcribe(storageKey);
       const response: TranscribeResponseDTO = result;
       return res.json(response);
     } catch (err) {
