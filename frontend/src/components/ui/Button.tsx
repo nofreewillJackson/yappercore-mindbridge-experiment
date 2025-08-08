@@ -1,3 +1,19 @@
+/**
+ * Summary — Themed button with built-in loading and disabled states.
+ *
+ * Layer: app (UI)
+ * Responsibilities:
+ * - Render pressable content; block presses when loading/disabled.
+ *
+ * Inputs:
+ * - onPress: () => void, children: ReactNode, disabled?: boolean, isLoading?: boolean.
+ * Outputs:
+ * - onPress callback when active.
+ * Throws:
+ * - None.
+ * Notes:
+ * - Pure presentational; no navigation or data fetching.
+ */
 import React from 'react';
 import {
   TouchableOpacity,

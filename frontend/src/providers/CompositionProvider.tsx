@@ -1,4 +1,21 @@
-// src/providers/CompositionProvider.tsx
+/**
+ * Summary — DI container for feature hooks; wraps children with AuthProvider.
+ *
+ * Layer: composition
+ * Responsibilities:
+ * - Export stable references to feature hook factories.
+ * - Provide a single point to register/replace features.
+ *
+ * Inputs:
+ * - Hook factories from features/*.
+ * Outputs:
+ * - FeaturesContext and composed provider tree.
+ * Throws:
+ * - None.
+ * Notes:
+ * - Swap implementations here for A/B tests or platform-specific variants.
+ */
+
 import React, { createContext, useContext, ReactNode } from 'react';
 import { AuthProvider } from './AuthProvider';
 

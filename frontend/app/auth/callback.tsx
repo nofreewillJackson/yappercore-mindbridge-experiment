@@ -1,3 +1,19 @@
+/**
+ * Summary — OAuth return screen; waits for AuthProvider to detect session, then routes in.
+ *
+ * Layer: controller
+ * Responsibilities:
+ * - Observe { user } and redirect once authenticated.
+ *
+ * Inputs:
+ * - Auth context { user }.
+ * Outputs:
+ * - Navigation to /(tabs)/home after session exists.
+ * Throws:
+ * - None.
+ * Notes:
+ * - This file does not parse tokens. Token handling occurs in useSupabaseOAuthRedirect/AuthProvider.
+ */
 import { useEffect } from 'react';
 import { useRouter } from 'expo-router';
 import { useAuth } from '@/providers/AuthProvider';

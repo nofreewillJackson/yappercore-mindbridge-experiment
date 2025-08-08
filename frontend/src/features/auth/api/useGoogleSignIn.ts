@@ -1,4 +1,21 @@
-// /home/temp/dev/repos/NoteNino/frontend/src/features/auth/api/useGoogleSignIn.ts
+/**
+ * Summary — Starts Google OAuth via Supabase and AuthSession; defers session finalization.
+ *
+ * Layer: adapter (outbound)
+ * Responsibilities:
+ * - Build redirect URI that matches app.json scheme.
+ * - Request provider URL from Supabase.
+ * - Open the auth session in the system/browser.
+ *
+ * Inputs:
+ * - None (reads scheme via AuthSession; Supabase client is imported).
+ * Outputs:
+ * - Promise<void> (side-effect starts OAuth flow).
+ * Throws:
+ * - Re-throws provider/browser errors for the caller to handle.
+ * Notes:
+ * - Final session establishment is handled by useSupabaseOAuthRedirect/AuthProvider.
+ */
 import { supabase } from '@/lib/supabase';
 import * as AuthSession from 'expo-auth-session';
 import * as WebBrowser from 'expo-web-browser';

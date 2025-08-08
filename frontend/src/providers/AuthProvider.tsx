@@ -1,4 +1,23 @@
-// src/providers/AuthProvider.tsx
+/**
+ * Summary — Central authority for auth state and auth-driven navigation.
+ *
+ * Layer: controller
+ * Responsibilities:
+ * - Load and subscribe to Supabase session changes.
+ * - Expose { user, session } via context.
+ * - Redirect unauthenticated users to /login and authenticated users to /(tabs)/home.
+ *
+ * Inputs:
+ * - supabase.auth (session + onAuthStateChange).
+ * - expo-router segments/navigation readiness.
+ * Outputs:
+ * - React context values and side-effectful navigation.
+ * Throws:
+ * - None (internal errors are logged; UI shows a loading spinner).
+ * Notes:
+ * - This is the single place that decides where the user should be.
+ */
+
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { User, Session } from '@supabase/supabase-js';

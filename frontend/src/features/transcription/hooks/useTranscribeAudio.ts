@@ -1,4 +1,23 @@
-// src/features/transcription/hooks/useTranscribeAudio.ts
+/**
+ * Summary — End-to-end client flow: pick audio → upload to storage → ask backend to transcribe.
+ *
+ * Layer: controller (client orchestration) / adapter (outbound)
+ * Responsibilities:
+ * - Prompt user to pick an audio file.
+ * - Enforce client-side size guard (<= 25MB).
+ * - Upload blob to Supabase Storage using a user-scoped key.
+ * - POST { storageKey } to backend /api/transcription/transcribe with bearer token.
+ * - Manage UI state: { isLoading, progress, error, data }.
+ *
+ * Inputs:
+ * - Auth session (access_token), user selection via DocumentPicker.
+ * Outputs:
+ * - Transcript DTO on success; error string and progress updates otherwise.
+ * Throws:
+ * - Never throws; errors are surfaced via state.error.
+ * Notes:
+ * - Keep limits aligned with backend/provider; do not embed provider details here.
+ */
 import { useState } from 'react';
 import { Platform } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';

@@ -1,3 +1,21 @@
+/**
+ * Summary — Auth screen for email/password and Google OAuth.
+ *
+ * Layer: controller (view)
+ * Responsibilities:
+ * - Collect credentials and call useLogin().
+ * - Start Google flow via useGoogleSignIn().
+ * - Reflect loading/errors in UI.
+ *
+ * Inputs:
+ * - User input events; feature hooks from CompositionProvider.
+ * Outputs:
+ * - Auth attempts; navigation is performed by AuthProvider on session change.
+ * Throws:
+ * - None (surface issues via Alert).
+ * Notes:
+ * - Never store secrets beyond local state; rely on Supabase-hosted auth.
+ */
 import React, { useState } from 'react';
 import { Alert, SafeAreaView, Text, View } from 'react-native';
 import { useFeatures } from '@/providers/CompositionProvider';

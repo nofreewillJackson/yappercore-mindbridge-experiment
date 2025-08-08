@@ -1,3 +1,19 @@
+/**
+ * Summary — Themed text input with dark-mode defaults.
+ *
+ * Layer: app (UI)
+ * Responsibilities:
+ * - Provide a styled TextInput with overridable props.
+ *
+ * Inputs:
+ * - TextInputProps (value, onChangeText, etc.).
+ * Outputs:
+ * - Standard RN input events/values.
+ * Throws:
+ * - None.
+ * Notes:
+ * - Caller controls accessibility and validation behavior.
+ */
 import React from 'react';
 import { TextInput, StyleSheet, TextInputProps } from 'react-native';
 

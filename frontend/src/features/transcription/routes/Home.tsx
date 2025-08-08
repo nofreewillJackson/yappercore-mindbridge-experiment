@@ -1,3 +1,20 @@
+/**
+ * Summary — Minimal screen that invokes transcription and renders the result.
+ *
+ * Layer: controller (view)
+ * Responsibilities:
+ * - Bind UI to useTranscribeAudio() actions and state.
+ * - Display transcript text or an error alert.
+ *
+ * Inputs:
+ * - Hook API { transcribe, isLoading, error, data }.
+ * Outputs:
+ * - User action to start transcription; visual feedback.
+ * Throws:
+ * - None.
+ * Notes:
+ * - Keep presentational; no business rules or network code here.
+ */
 import React from 'react';
 import { Alert, SafeAreaView, Text } from 'react-native';
 import { useFeatures } from '@/providers/CompositionProvider';

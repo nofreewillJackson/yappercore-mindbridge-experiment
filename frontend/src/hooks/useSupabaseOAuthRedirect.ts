@@ -1,6 +1,20 @@
-// /home/temp/dev/repos/NoteNino/frontend/src/hooks/useSupabaseOAuthRedirect.ts
-
-// /home/temp/dev/repos/NoteNino/frontend/src/hooks/useSupabaseOAuthRedirect.ts
+/**
+ * Summary — Listens for OAuth deep links and sets Supabase session on native.
+ *
+ * Layer: adapter (inbound)
+ * Responsibilities:
+ * - Subscribe to Linking 'url'.
+ * - Parse #access_token/refresh_token and call supabase.auth.setSession (native only).
+ *
+ * Inputs:
+ * - Deep-link URL: notenino-exp://auth/callback#access_token=...&refresh_token=...
+ * Outputs:
+ * - A valid Supabase session on the device (when tokens are present).
+ * Throws:
+ * - None (logs parsing or setSession failures).
+ * Notes:
+ * - On web, Supabase auto-detects the URL; do nothing there.
+ */
 import { useEffect } from 'react';
 import * as Linking from 'expo-linking';
 import { supabase } from '@/lib/supabase';

@@ -1,3 +1,22 @@
+/**
+ * Summary — Declares bottom-tab navigation for in-app (authenticated) screens.
+ *
+ * Layer: app
+ * Responsibilities:
+ * - Define tab structure and labels/icons.
+ * - Host screens under the (tabs)/ directory.
+ *
+ * Inputs:
+ * - Child route files: (tabs)/*.
+ * Outputs:
+ * - A navigator that expo-router can mount inside the app shell.
+ * Throws:
+ * - None.
+ * Notes:
+ * - Do not fetch data or read auth here; navigation only.
+ */
+
+
 import { Tabs } from 'expo-router';
 
 export default function TabsLayout() {
