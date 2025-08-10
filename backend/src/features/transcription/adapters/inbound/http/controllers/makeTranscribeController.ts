@@ -32,6 +32,7 @@ export const makeTranscribeController = ({ transcribeUseCase }: Deps) => {
   return async function transcribeController(req: Request, res: Response) {
     try {
       const { storageKey } = TranscribeRequestSchema.parse(req.body);
+      console.log(`Received request to transcribe storageKey: ${storageKey}`); // debug log
       const result = await transcribeUseCase.transcribe(storageKey);
       const response: TranscribeResponseDTO = result;
       return res.json(response);

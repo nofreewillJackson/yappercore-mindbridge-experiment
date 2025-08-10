@@ -77,20 +77,19 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   // ────────────────
   // Handle login/logout redirection
   useEffect(() => {
-    const isRouterReady = Boolean(navigationState?.key);
-    const hasSegments = segments.length > 0;
-    const isUserLoaded = user !== undefined;
+    if (!navigationState?.key) return; // wait until router can navigate
+    if (isLoading) return;             // avoid flicker/flip-flop during initial fetch
 
-    if (!isRouterReady || !hasSegments || !isUserLoaded) return;
+    const inApp = segments[0] === '(tabs)'; // safe even when segments=[] at root
+    const authed = !!user;
 
-    const inApp = segments[0] === '(tabs)';
-
-    if (!user && inApp) {
+    if (!authed && inApp) {
       router.replace('/login');
-    } else if (user && !inApp) {
+    } else if (authed && !inApp) {
       router.replace('/(tabs)/home');
     }
-  }, [user, segments, navigationState, router]);
+  }, [user, segments, navigationState?.key, isLoading]);
+
 
   // ────────────────
   // Loading fallback

@@ -33,19 +33,19 @@ type AppFeatures = {
 };
 
 /* ---------- build the object once ---------- */
-const features: AppFeatures = {
+const featureHooks: AppFeatures = {
   useLogin,
   useGoogleSignIn,
   useTranscribeAudio,
 };
 
 /* ---------- context helpers ---------- */
-const FeaturesContext = createContext<AppFeatures>(features);
+const FeaturesContext = createContext<AppFeatures>(featureHooks); // what is this convoluted syntax
 export const useFeatures = () => useContext(FeaturesContext);
 
 /* ---------- provider component wiring ---------- */
 export const CompositionProvider = ({ children }: { children: ReactNode }) => (
-  <FeaturesContext.Provider value={features}>
+  <FeaturesContext.Provider value={featureHooks}>
     {/* AuthProvider handles session + redirects */}
     <AuthProvider>{children}</AuthProvider>
   </FeaturesContext.Provider>
